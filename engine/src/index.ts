@@ -1,4 +1,6 @@
 export { audit, getRule, listRules } from "./engine.js";
+export { computeSlopRisk } from "./slop-risk.js";
+export type { SlopBand, SlopRisk } from "./slop-risk.js";
 export { buildCritiquePrompt, llmRules, parseLlmFindings, resolveGenreRules } from "./llm-rules.js";
 export type { LlmFinding, LlmRule } from "./llm-rules.js";
 export { genreLlmRules, genreParents } from "./genre-llm-rules.js";

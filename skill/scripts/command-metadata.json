@@ -17,5 +17,9 @@
 
   "teach":    { "description": "Interview the writer to create or refine VOICE.md (genre, audience, stance, method, signatures, taboos). Confirm open questions left by document; lock recurring moves as signatures or taboos.", "argumentHint": "", "category": "project" },
   "document": { "description": "Scan the writer's existing prose. Compute stylometric features and surface recurring moves (phrases, cadences, structural habits, punctuation tics). Writes a draft VOICE.md with citations and open questions for the writer to refine via teach.", "argumentHint": "", "category": "project" },
-  "craft":    { "description": "Method-aware end-to-end essay writing. Picks outliner / discovery / iterative / model-drafter at start; runs the matching flow with critique and polish gates.", "argumentHint": "[topic]", "category": "project" }
+  "craft":    { "description": "Method-aware end-to-end essay writing. Picks outliner / discovery / iterative / model-drafter at start; runs the matching flow with critique and polish gates.", "argumentHint": "[topic]", "category": "project" },
+
+  "concretize": { "description": "Directional. Replace abstractions with specifics (number, name, date, example), or flag empty claims to cut. Proposes; never invents facts.", "argumentHint": "[paths...]", "category": "editor" },
+  "de-hedge":   { "description": "Directional. Strip sycophancy, artificial cheerfulness, and reflexive hedging; take a defensible position. Keeps honest uncertainty.",            "argumentHint": "[paths...]", "category": "editor" },
+  "sharpen":    { "description": "Directional. Push flat passages toward the writer's VOICE.md voice markers; the generative counterpart to humanize.",                          "argumentHint": "[paths...]", "category": "editor" }
 }

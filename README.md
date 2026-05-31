@@ -74,6 +74,9 @@ Editor commands sit on top of the engine. Each loads its own reference file with
 | `verify` | journalism fact-check tradition | Surface load-bearing claims; classify each as unsupported / vague / hedged / unchecked |
 | `aloud` | aural reading tradition | Play the prose back via OpenAI TTS in an interactive session; gates on writer response |
 | `argue` | Toulmin / IBIS / Argdown | Map the argument structure; surface supports, objections, and load-bearing unstated premises; generate the strongest counter and check coverage |
+| `concretize` | substance class | Directional: replace abstractions with specifics (number, name, date, example), or flag empty claims to cut |
+| `de-hedge` | Williams, Orwell | Directional: cut sycophancy, artificial cheer, and reflexive hedging; commit to a position |
+| `sharpen` | voice (`VOICE.md`) | Directional: push flat passages toward the writer's distinctive voice; generative counterpart to `humanize` |
 
 An editor command is not a rule filter. Each defines its own procedure, rubric, and output. See `skill/reference/<command>.md` for the playbooks.
 

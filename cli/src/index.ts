@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 import { readFileSync, statSync, readdirSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
-import { audit, buildCritiquePrompt, listRules, llmRules } from "../../engine/dist/index.js";
-import type { Finding, Severity } from "../../engine/dist/index.js";
+import { audit, buildCritiquePrompt, computeSlopRisk, countWords, listRules, llmRules } from "../../engine/dist/index.js";
+import type { Finding, Severity, SlopBand, SlopRisk } from "../../engine/dist/index.js";
 import { runSkills } from "./skills.js";
 
 const EXTENSIONS = [".md", ".mdx", ".markdown", ".txt", ".html", ".htm"];
@@ -13,7 +13,7 @@ interface ParsedArgs {
   flags: Record<string, string | boolean>;
 }
 
-const BOOLEAN_FLAGS = new Set(["ignore-quoted", "json", "all", "help", "dry-run"]);
+const BOOLEAN_FLAGS = new Set(["ignore-quoted", "json", "all", "help", "dry-run", "slop-risk"]);
 
 function parseArgs(argv: string[]): ParsedArgs {
   const [, , command = "help", ...rest] = argv;
@@ -129,52 +129,104 @@ function printSummary(totals: Record<Severity, number>): void {
   }
 }
 
+const BAND_COLOR: Record<SlopBand, string> = {
+  low: "\x1b[32m",
+  elevated: "\x1b[33m",
+  high: "\x1b[31m",
+};
+
+function printSlopRisk(r: SlopRisk): void {
+  console.log(
+    `${color("slop-risk", BOLD)}: ${color(r.band, BAND_COLOR[r.band])} ` +
+      color(`(${r.score}/1k words · ${r.distinctRules} distinct tells · weighted ${r.weighted})`, DIM),
+  );
+}
+
 function auditOptions(args: ParsedArgs) {
   return { ignoreQuoted: Boolean(args.flags["ignore-quoted"]) };
+}
+
+const SEV_RANK: Record<Severity, number> = { error: 3, warning: 2, info: 1 };
+
+// CI gate: returns the threshold severity if --max-severity was passed, else null.
+function gateLevel(args: ParsedArgs): Severity | null {
+  const v = args.flags["max-severity"];
+  if (v === undefined) return null;
+  return v === "error" || v === "warning" || v === "info" ? v : "warning";
+}
+
+function gateTripped(totals: Record<Severity, number>, level: Severity): boolean {
+  return (["error", "warning", "info"] as Severity[]).some(
+    (s) => SEV_RANK[s] >= SEV_RANK[level] && totals[s] > 0,
+  );
+}
+
+// Exit 2 when the gate trips, 0 when clean; null = no gate, fall back to caller default.
+function gateExit(args: ParsedArgs, totals: Record<Severity, number>): number | null {
+  const level = gateLevel(args);
+  if (!level) return null;
+  const tripped = gateTripped(totals, level);
+  if (tripped) console.error(`slop gate failed: findings at or above "${level}"`);
+  return tripped ? 2 : 0;
 }
 
 function cmdAudit(args: ParsedArgs): number {
   const files = collectFiles(args.paths);
   const opts = auditOptions(args);
   const totals: Record<Severity, number> = { error: 0, warning: 0, info: 0 };
+  const wantRisk = Boolean(args.flags["slop-risk"]);
+  const allFindings: Finding[] = [];
+  let words = 0;
+  const tally = (text: string, findings: Finding[]) => {
+    if (wantRisk) {
+      allFindings.push(...findings);
+      words += countWords(text);
+    }
+  };
   if (files.length === 0) {
     const text = readStdin();
     const result = audit(text, opts);
     printFindings(null, result.findings);
     for (const k of Object.keys(totals) as Severity[]) totals[k] = result.summary.bySeverity[k];
+    tally(text, result.findings);
   } else {
     for (const f of files) {
       const text = readFileSync(f, "utf8");
       const result = audit(text, opts);
       printFindings(f, result.findings);
       for (const k of Object.keys(totals) as Severity[]) totals[k] += result.summary.bySeverity[k];
+      tally(text, result.findings);
     }
     console.log("");
     printSummary(totals);
   }
-  return totals.error > 0 ? 1 : 0;
+  if (wantRisk) printSlopRisk(computeSlopRisk(allFindings, words));
+  return gateExit(args, totals) ?? (totals.error > 0 ? 1 : 0);
 }
 
 function cmdLint(args: ParsedArgs): number {
   const files = collectFiles(args.paths);
   const opts = auditOptions(args);
   const out: Array<{ file: string | null; findings: Finding[] }> = [];
-  let errorCount = 0;
+  const totals: Record<Severity, number> = { error: 0, warning: 0, info: 0 };
+  const tally = (r: ReturnType<typeof audit>) => {
+    for (const k of Object.keys(totals) as Severity[]) totals[k] += r.summary.bySeverity[k];
+  };
   if (files.length === 0) {
     const text = readStdin();
     const result = audit(text, opts);
     out.push({ file: null, findings: result.findings });
-    errorCount += result.summary.bySeverity.error;
+    tally(result);
   } else {
     for (const f of files) {
       const text = readFileSync(f, "utf8");
       const result = audit(text, opts);
       out.push({ file: relative(process.cwd(), f), findings: result.findings });
-      errorCount += result.summary.bySeverity.error;
+      tally(result);
     }
   }
   process.stdout.write(JSON.stringify({ files: out }, null, 2) + "\n");
-  return errorCount > 0 ? 1 : 0;
+  return gateExit(args, totals) ?? (totals.error > 0 ? 1 : 0);
 }
 
 function cmdCritique(args: ParsedArgs): number {
@@ -232,6 +284,14 @@ Usage:
 Flags:
   --ignore-quoted   Mask content inside straight or curly double quotes before matching,
                     so prose discussing AI tells doesn't trigger its own rules.
+  --max-severity <error|warning|info>
+                    CI gate (audit/lint): exit 2 if any finding is at or above this level.
+                    Without it, audit/lint exit 1 only when errors exist.
+  --slop-risk       (audit) Print a composite slop-risk band (low/elevated/high) from
+                    finding density + breadth. Surface signal only; hollow-but-clean
+                    prose is an LLM judgment (see critique / the substance class).
+
+Exit codes: 0 clean · 1 errors found (default) · 2 gate tripped or usage error.
 
 Install once globally:
   npm install -g immaculate-writing

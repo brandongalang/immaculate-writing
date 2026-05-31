@@ -59,8 +59,8 @@ Not every command needs a voice profile. The split:
 
 | Class | Commands | Behavior without `VOICE.md` |
 |---|---|---|
-| **Voice-aware** | `polish`, `humanize`, `tighten`, `clarify`, `craft` | Run, but flag voice-derived findings as "no profile; using nearby-paragraph fallback." Nudge `teach` once per session. |
-| **Voice-neutral** | `audit`, `lint`, `critique`, `rules`, `skills`, `verify`, `argue`, `pace`, `lead`, `aloud` | Run as normal. Voice isn't load-bearing for these. |
+| **Voice-aware** | `polish`, `humanize`, `tighten`, `clarify`, `craft`, `concretize`, `sharpen` | Run, but flag voice-derived findings as "no profile; using nearby-paragraph fallback." Nudge `teach` once per session. |
+| **Voice-neutral** | `audit`, `lint`, `critique`, `rules`, `skills`, `verify`, `argue`, `pace`, `lead`, `aloud`, `de-hedge` | Run as normal. Voice isn't load-bearing for these. |
 | **Voice-producing** | `teach`, `document` | These create or refine `VOICE.md`. Don't suggest themselves. |
 
 If a voice-aware command runs without `VOICE.md`, the nudge is single-line, once per session: "Running without VOICE.md; proposals will use nearby-paragraph fallback. `{{command_prefix}}immaculate teach` to set up a voice profile." Don't repeat.
@@ -196,7 +196,7 @@ Process the argument string `$ARG` (everything after `{{command_prefix}}immacula
    - If a target/path follows, shell out: `immaculate <subcommand> <rest>` via Bash.
    - If nothing follows AND no recent prose is in conversation, ask "what should I `<subcommand>`?". Do not shell out with no input.
    - If nothing follows BUT recent prose is in the conversation, pipe that text via `printf '%s' "..." | immaculate <subcommand>` and report findings.
-4. **First word is an editor or project command** (`polish`, `humanize`, `tighten`, `clarify`, `pace`, `lead`, `verify`, `aloud`, `argue`, `teach`, `document`, `craft`):
+4. **First word is an editor or project command** (`polish`, `humanize`, `tighten`, `clarify`, `pace`, `lead`, `verify`, `aloud`, `argue`, `concretize`, `de-hedge`, `sharpen`, `teach`, `document`, `craft`):
    - Load shared context via `node {{scripts_path}}/load-context.mjs` (skip if already cached this session).
    - Load `reference/<command>.md` from this skill's directory.
    - Also load any cross-cutting reference files that command's playbook names (`reference/_*.md`).
@@ -239,6 +239,16 @@ Subcommands map 1:1 to the CLI binary. Pass flags through verbatim (`--ignore-qu
 | `verify` | claim auditing tradition | Surface load-bearing claims; classify each as unsupported / vague / hedged / unchecked | [reference/verify.md](reference/verify.md) |
 | `aloud` | aural reading tradition | Play the prose back via OpenAI TTS in an interactive session; gates on writer response | [reference/aloud.md](reference/aloud.md) |
 | `argue` | Toulmin / IBIS / Argdown | Map the argument structure; pick the strongest counter; check whether the piece engages it | [reference/argue.md](reference/argue.md) |
+
+### Directional (push the prose, not just trim)
+
+Generative commands. The editor commands above interpret and cut; these *add* what slop lacks. They propose; the engine never writes.
+
+| Command | Dial | What it does | Reference |
+|---|---|---|---|
+| `concretize` | abstract → specific | Replace vague claims with a name, number, date, or example; flag the empty ones to cut | [reference/concretize.md](reference/concretize.md) |
+| `de-hedge` | hedged/cheerful → committed | Strip sycophancy, artificial cheer, and reflexive "however"; take a defensible position | [reference/de-hedge.md](reference/de-hedge.md) |
+| `sharpen` | generic → your voice | Push flat passages toward the writer's `VOICE.md` markers; the generative counterpart to `humanize` | [reference/sharpen.md](reference/sharpen.md) |
 
 ### Project (read/write project files)
 
