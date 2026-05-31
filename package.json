@@ -1,14 +1,14 @@
 {
-  "name": "pilcrow-ink",
+  "name": "immaculate-writing",
   "version": "0.15.0",
   "description": "Make your clanker your editor. A prose linter plus nine interpretive lenses anchored in classical style guides plus four project commands for voice capture and drafting. Catches AI tells as one feature among many.",
   "license": "MIT",
-  "author": "Samuel Galanakis",
+  "author": "Brandon Galang",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/SamGalanakis/pilcrow.git"
+    "url": "git+https://github.com/brandongalang/immaculate-writing.git"
   },
-  "homepage": "https://pilcrow.ink",
+  "homepage": "https://github.com/brandongalang/immaculate-writing",
   "keywords": [
     "writing",
     "prose",
@@ -25,7 +25,7 @@
     "node": ">=18"
   },
   "bin": {
-    "pilcrow": "cli/dist/index.js"
+    "immaculate": "cli/dist/index.js"
   },
   "main": "engine/dist/index.js",
   "exports": {

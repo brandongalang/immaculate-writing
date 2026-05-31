@@ -1,8 +1,8 @@
 # _ai-tell-catalog — shared
 
-Exhaustive catalog of AI tells in prose. Loaded by `humanize` and `polish`. Drawn from Wikipedia *Signs of AI writing*, GPTZero's phrase corpus, our own 49+19 rule catalog, and contemporary write-ups on AI slop.
+Exhaustive catalog of AI tells in prose. Loaded by `humanize` and `polish`. Drawn from Wikipedia *Signs of AI writing*, GPTZero's phrase corpus, our own deterministic + LLM rule catalog, and contemporary write-ups on AI slop.
 
-Organize tells by **class**, not by severity. Class determines the rewrite shape.
+Organize tells by **class**, not by severity. Class determines the rewrite shape. Classes 1–4 are **surface** tells (what makes a reader glance and think "AI"); they stay first-class even as models change which words they favor. Class 5 is **substance** (what's hollow underneath); it catches slop the word-level filters miss.
 
 ---
 
@@ -74,17 +74,37 @@ Verbatim output that should never appear in publishable prose. No rewrite. Delet
 
 **Sycophant openers.** `Great question!`, `Absolutely!`, `Certainly,`, `What a fantastic topic`, `Wonderful question`.
 
-**Citation artifacts.** `turn0search0`, `turn1view2`, `oaicite`, `oai_citation`, `contentReference`, `[+1]`, `attached_file`, `grok_card`.
+**Citation artifacts.** `turn0search0`, `turn1view2`, `oaicite`, `oai_citation`, `contentReference`, `[+1]`, `attached_file`, `grok_card`, `utm_source=chatgpt.com`, `utm_source=openai`, `referrer=grok.com`. The `utm_source=chatgpt.com` tag is a near-definitive fingerprint that ChatGPT touched the text.
 
 **Meta-discourse leaked into prose.** `Let me break this down`, `Let me walk you through`, `Before we dive in`, `Without further ado`, `This article will explore`.
 
 ---
 
+## Class 5 — substance (add specifics or cut)
+
+What slips past the word-level filters: prose that is fluent and clean but hollow. These are the **durable** slop signals — the ones that don't reset every model release, because they come from how models regress to the mean (specific facts smoothed into generic, positive, important-sounding filler). Fix: add a concrete specific the writer can stand behind (a name, number, date, lived detail), or cut the claim. Judged by `critique` (LLM), not regex.
+
+**Significance puffing.** Padding the subject's importance/legacy or tying it to a broader trend instead of stating facts: `stands as a testament`, `plays a pivotal role`, `marks a turning point`, `reflects a broader shift`. (`significance-puffing`)
+
+**Artificial cheerfulness.** Uniformly upbeat, sanitized tone; every subject `vibrant`/`thriving`, friction and failure smoothed away. AI-assisted prose skews markedly positive. (`artificial-cheerfulness`)
+
+**Over-attribution / canned notability.** Claims pinned to vague or inflated authority: `experts argue`, `studies show`, `widely regarded`, `profiled in major outlets`, `maintains an active social media presence`. (`over-attribution`)
+
+**Superficial-analysis tails.** Present-participle endings that tack on faux-insight: `, highlighting the importance of X`, `, underscoring its role in Y`. The surface form is caught by the `present-participle-tail` rule; the empty judgment behind it is the substance tell.
+
+**Challenges-and-future-prospects.** The outline-shaped hollow conclusion: `Despite its challenges, X continues to evolve …`, or a bolted-on `Future Outlook`. The rigid formula is the tell, not the mention of challenges. (`challenges-and-future-prospects`)
+
+**Hollow uniformity.** No specific detail, no opinion the writer would defend, every paragraph equally smooth. When *every* element is a little off — bland tone, generic structure, a missing argument — the problem is substance, not phrasing, and no synonym swap fixes it. (Overlaps `distinctive-vs-generic`, `missing-stakes`, `abstract-without-concrete`.)
+
+---
+
 ## How editor commands use this catalog
 
-- `humanize` reads this file end-to-end. Its job is classifying every finding into one of the four classes, then proposing rewrites accordingly: vocabulary → swap, cadence → break the run, template → restructure, fossil → delete.
-- `polish` reads it to populate the **Ship-blockers** bucket. Class 4 (fossils) is always a ship-blocker. Class 3 (template) in the opener or closer is a ship-blocker. Classes 1–2 in moderation are worth-fixing.
+- `humanize` reads this file end-to-end. Its job is classifying every finding into one of the five classes, then proposing rewrites accordingly: vocabulary → swap, cadence → break the run, template → restructure, fossil → delete, substance → add a specific or cut.
+- `polish` reads it to populate the **Ship-blockers** bucket. Class 4 (fossils) is always a ship-blocker. Class 3 (template) in the opener or closer is a ship-blocker. Class 5 (substance) is worth-fixing per instance, but a ship-blocker when the piece is hollow throughout. Classes 1–2 in moderation are worth-fixing.
 - Other editor commands (`tighten`, `clarify`, `pace`, `lead`) reference it only when a finding overlaps. Most don't need it.
+
+**Two goals, both kept.** Classes 1–4 are surface tells: a reader who only glances should not come away thinking "AI wrote this," so these stay first-class even as models change which words they favor. Class 5 is substance: surface-clean prose can still be empty. immaculate serves the human reader's judgment and the writing's quality — never a detector's score.
 
 ---
 
@@ -98,3 +118,4 @@ These are baselines; actual severity in any piece is contextual.
 | 2. Cadence | `warning` (the rule itself fires on density) | `warning` |
 | 3. Template | `warning`, `error` if the template *is* the opener or closer | `warning` |
 | 4. Fossil | `error` always | `error` |
+| 5. Substance | `warning` per instance, `error` if the piece is hollow throughout | `warning` |

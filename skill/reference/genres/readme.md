@@ -10,8 +10,8 @@ aloud_default: false
 First contact with a project. Most readers arrive from a search result, a link in a thread, or a `gh` star feed; they want to know what this is, whether it solves their problem, and how to try it, in under 30 seconds. The README is a doorway, not a manual.
 
 ## Demands
-- opening sentence answers "what is this" in plain noun-phrase form: `pilcrow is a prose linter for AI-tell detection.` Project name first, category second
-- install or try-it command visible without scrolling: `npm install pilcrow` or a hosted demo link; if neither is possible, say why in one line
+- opening sentence answers "what is this" in plain noun-phrase form: `immaculate is a prose linter for AI-tell detection.` Project name first, category second
+- install or try-it command visible without scrolling: `npm install immaculate` or a hosted demo link; if neither is possible, say why in one line
 - one concrete example of input → output, not a feature list (Make a README)
 - license and badge row at the top (license, build status, version), terse, no decorative emoji
 
@@ -36,15 +36,15 @@ First contact with a project. Most readers arrive from a search result, a link i
 - **name:** Vague pitch
 - **severity:** error
 - **description:** The opening sentence doesn't say what the project *is* in concrete terms. The reader should be able to extract `<project> is a <category> for <audience>` from sentence 1. Adjectives like "powerful", "modern", "next-generation" without a noun-phrase identity fail this rule.
-- **positive:** "pilcrow is a prose linter that catches AI tells and style-guide violations in markdown."
-- **negative:** "pilcrow is a powerful, modern toolkit for elevating your writing workflow."
+- **positive:** "immaculate is a prose linter that catches AI tells and style-guide violations in markdown."
+- **negative:** "immaculate is a powerful, modern toolkit for elevating your writing workflow."
 
 ### readme-quickstart-buried
 - **name:** Buried quickstart
 - **severity:** warning
 - **description:** The install command, try-it link, or first runnable example is not visible in the first scroll (roughly the first 30 lines of rendered markdown, excluding the badge row). Readers bounce before scrolling; the quickstart is the conversion moment.
-- **positive:** Badges → one-sentence pitch → `npm install pilcrow` → minimal example, all in the first scroll.
-- **negative:** Badges → philosophy paragraph → feature list with 14 emoji bullets → "Why pilcrow" section → finally, in section 6, the install command.
+- **positive:** Badges → one-sentence pitch → `npm install immaculate` → minimal example, all in the first scroll.
+- **negative:** Badges → philosophy paragraph → feature list with 14 emoji bullets → "Why immaculate" section → finally, in section 6, the install command.
 
 ## References
 - [Make a README](https://www.makeareadme.com/) · [Singer, *awesome-readme*](https://github.com/matiassingers/awesome-readme) · [Sindre Sorhus, *awesome*](https://github.com/sindresorhus/awesome)

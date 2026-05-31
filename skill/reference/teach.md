@@ -167,7 +167,7 @@ Method:   <field>
 Signatures: <count>
 Taboos:     <count>
 
-Next: try `/pilcrow polish <draft>` — editor commands will now propose rewrites in your voice.
+Next: try `/immaculate polish <draft>` — editor commands will now propose rewrites in your voice.
 ```
 
 ## Anti-patterns
@@ -176,6 +176,6 @@ Next: try `/pilcrow polish <draft>` — editor commands will now propose rewrite
 - **Re-interviewing fields the writer didn't change.** If they say "just update register", only ask register questions.
 - **Inferring register without a sample.** In fresh mode, Round 5's paragraph is non-negotiable. In refine mode, the `document` pass already provided the Register draft.
 - **Writing a long VOICE.md.** Over 70 lines is over-spec. The editor commands read this every invocation; keep it tight.
-- **Putting style rules in VOICE.md that already live in the pilcrow catalog.** Don't write "no em-dashes"; that's already a rule. Write *exceptions*: "em-dashes are fine in dialogue."
+- **Putting style rules in VOICE.md that already live in the immaculate catalog.** Don't write "no em-dashes"; that's already a rule. Write *exceptions*: "em-dashes are fine in dialogue."
 - **Forcing a method choice on someone who genuinely varies.** If the writer says "depends on the piece", note that and skip setting `method:`. `craft` will ask per-session.
 - **Auto-locking inferred Signatures.** Every proposed Signature from `document` needs the writer's confirmation. The writer's "yes/no/move-to-Taboos" call is the lock.

@@ -1,12 +1,14 @@
-# pilcrow ¶
+# immaculate ¶
 
-**pilcrow** turns the LLM in your AI harness into the editor it should be. A prose linter and harness skill anchored in classical style guides (Strunk, Williams, Zinsser, Pinker, Orwell, King): mechanical checks for what regex catches, LLM-judged ones for what it can't. Docs and catalog: [pilcrow.ink](https://pilcrow.ink).
+> Built on the [pilcrow](https://github.com/SamGalanakis/pilcrow) skills foundation by Samuel Galanakis (MIT, retained in [LICENSE](./LICENSE)). **immaculate** is an independently maintained fork that adds a substance-class rule set (significance-puffing, artificial cheerfulness, over-attribution, empty challenges-and-future-prospects) and an explicit goal: writing that doesn't read as AI to a human and is genuinely better — never gaming a detector.
+
+**immaculate** turns the LLM in your AI harness into the editor it should be. A prose linter and harness skill anchored in classical style guides (Strunk, Williams, Zinsser, Pinker, Orwell, King): mechanical checks for what regex catches, LLM-judged ones for what it can't. Docs and catalog: [pilcrow.ink](https://pilcrow.ink).
 
 Catches AI tells as one feature among many. Works for prose you wrote, prose the model wrote, and everything in between.
 
 Inspired by [impeccable.style](https://impeccable.style/): same idea, applied to writing. Detection-only. Findings carry line, column, excerpt, and an optional suggestion. The engine never edits.
 
-**Bare invocation triages.** Run `/pilcrow` with no arguments. The skill finds the prose in scope, runs lint, identifies the genre, and proposes an ordered sequence of editor commands tuned to the piece. The plan gates on confirmation.
+**Bare invocation triages.** Run `/immaculate` with no arguments. The skill finds the prose in scope, runs lint, identifies the genre, and proposes an ordered sequence of editor commands tuned to the piece. The plan gates on confirmation.
 
 Every editor command applies three meta-disciplines: a reflex-rewrite catalog, a proposal ritual that surfaces and rejects LLM defaults, and a slop self-test on the editor's own output.
 
@@ -17,40 +19,40 @@ The full rule catalog lists 49 deterministic and 21 LLM-judged base rules at [pi
 Global, recommended:
 
 ```
-npm install -g pilcrow-ink
+npm install -g immaculate-writing
 ```
 
-The package on npm is `pilcrow-ink`; the binary it installs is `pilcrow`.
+The package on npm is `immaculate-writing`; the binary it installs is `immaculate`.
 
 Or per-project without installing:
 
 ```
-npx pilcrow-ink audit drafts/
+npx immaculate-writing audit drafts/
 ```
 
 Add the skill to your AI harness (Claude Code, Cursor, Gemini CLI, Codex/Agents, OpenCode, Kiro, Pi, Qoder, Trae, GitHub Copilot):
 
 ```
 cd your-project
-pilcrow skills install            # auto-detects which harness dirs exist
-pilcrow skills install --all      # install into every supported provider
-pilcrow skills update             # re-sync after `npm update -g pilcrow-ink`
-pilcrow skills check              # show installed version + content-hash status
-pilcrow skills cleanup            # remove pilcrow installs under deprecated names
+immaculate skills install            # auto-detects which harness dirs exist
+immaculate skills install --all      # install into every supported provider
+immaculate skills update             # re-sync after `npm update -g immaculate-writing`
+immaculate skills check              # show installed version + content-hash status
+immaculate skills cleanup            # remove immaculate installs under deprecated names
 ```
 
-`install` and `update` use a content hash, not just the version string, so they detect a copy that's already on the current version but was edited locally. Modified installs are skipped with a notice; pass `--force` to overwrite. `cleanup` removes orphan skill folders left behind when pilcrow renames a sub-skill (verifies each is pilcrow-owned before deleting).
+`install` and `update` use a content hash, not just the version string, so they detect a copy that's already on the current version but was edited locally. Modified installs are skipped with a notice; pass `--force` to overwrite. `cleanup` removes orphan skill folders left behind when immaculate renames a sub-skill (verifies each is immaculate-owned before deleting).
 
 ## CLI
 
 Five engine commands:
 
 ```
-pilcrow audit [paths...] [--ignore-quoted]   Human-readable findings (default)
-pilcrow lint  [paths...] [--ignore-quoted]   JSON output for LLM consumption
-pilcrow critique [path] [--genre slug]       Print the LLM-critique prompt
-pilcrow rules [--json]                       List all rules
-pilcrow skills <subcommand>                  Install or update the skill in your AI harness
+immaculate audit [paths...] [--ignore-quoted]   Human-readable findings (default)
+immaculate lint  [paths...] [--ignore-quoted]   JSON output for LLM consumption
+immaculate critique [path] [--genre slug]       Print the LLM-critique prompt
+immaculate rules [--json]                       List all rules
+immaculate skills <subcommand>                  Install or update the skill in your AI harness
 ```
 
 Reads stdin if no paths. Recurses directories, scanning `.md`, `.mdx`, `.markdown`, `.txt`, `.html`, `.htm`.
@@ -59,7 +61,7 @@ HTML support strips `<script>`, `<style>`, `<pre>`, and `<code>` content; decode
 
 ## Editor commands
 
-Editor commands sit on top of the engine. Each loads its own reference file with a methodology drawn from a classical style guide. They're invoked through the skill, not the CLI binary: `/pilcrow <command> <target>` in any AI harness with the skill installed.
+Editor commands sit on top of the engine. Each loads its own reference file with a methodology drawn from a classical style guide. They're invoked through the skill, not the CLI binary: `/immaculate <command> <target>` in any AI harness with the skill installed.
 
 | Command | Anchor | What it does |
 |---|---|---|
@@ -114,14 +116,14 @@ Universal writing laws, the editor reflex catalog, the proposal ritual, and the 
 
 ## Pin / unpin
 
-Turn `/pilcrow polish` into `/polish` (and back) for commands you repeat on every piece:
+Turn `/immaculate polish` into `/polish` (and back) for commands you repeat on every piece:
 
 ```
 node skill/scripts/pin.mjs pin polish
 node skill/scripts/pin.mjs unpin polish
 ```
 
-The script writes a redirect skill into every harness directory where pilcrow is installed. Pinned shortcuts carry a marker comment, so `unpin` only deletes shortcuts it created, never user-owned skills with the same name.
+The script writes a redirect skill into every harness directory where immaculate is installed. Pinned shortcuts carry a marker comment, so `unpin` only deletes shortcuts it created, never user-owned skills with the same name.
 
 ## aloud and TTS
 
@@ -135,9 +137,9 @@ export OPENAI_API_KEY=...
 python3 -m pip install openai
 ```
 
-The lens auto-resolves the speech skill. If it's installed in your harness (`.claude/skills/speech/`, `.cursor/skills/speech/`, etc.) it uses that; otherwise it fetches a pinned snapshot into `/tmp/pilcrow/skills/speech/`.
+The lens auto-resolves the speech skill. If it's installed in your harness (`.claude/skills/speech/`, `.cursor/skills/speech/`, etc.) it uses that; otherwise it fetches a pinned snapshot into `/tmp/immaculate/skills/speech/`.
 
-Audio is cached in `/tmp/pilcrow/aloud/<sha256>.mp3`. Replays across sessions are free. A 14-day mtime GC sweep runs on every `aloud` invocation. Per-piece voice and speed live in `VOICE.md` (`aloud-voice:`, `aloud-speed:`, `default-aloud-mode:`).
+Audio is cached in `/tmp/immaculate/aloud/<sha256>.mp3`. Replays across sessions are free. A 14-day mtime GC sweep runs on every `aloud` invocation. Per-piece voice and speed live in `VOICE.md` (`aloud-voice:`, `aloud-speed:`, `default-aloud-mode:`).
 
 ## Rules
 
@@ -154,8 +156,8 @@ Audio is cached in `/tmp/pilcrow/aloud/<sha256>.mp3`. Replays across sessions ar
 | Weak constructions | `there-is-there-are`, `expletives`, `negation-of-negation`, `pronoun-it-vague` |
 | Markdown shape | `bullet-bold-lead`, `title-case-headers`, `colon-headline`, `decorative-emoji`, `false-precision-headline` |
 
-**21 LLM-judged base rules** (surfaced as a prompt the model evaluates):
-`buried-lede`, `voice-consistency`, `mixed-metaphor`, `claim-without-support`, `missing-stakes`, `distinctive-vs-generic`, `abstract-without-concrete`, `showing-vs-telling`, `transition-coherence`, `register-mismatch`, `excessive-balance`, `redundant-thesis`, `marketing-template-cadence`, `sycophantic-tone`, `stakes-inflation`, `false-reframe`, `invented-concept-label`, `listicle-disguise`, `one-point-dilution`, `unsupported-claim`, `feature-tally`.
+**25 LLM-judged base rules** (surfaced as a prompt the model evaluates):
+`buried-lede`, `voice-consistency`, `mixed-metaphor`, `claim-without-support`, `missing-stakes`, `distinctive-vs-generic`, `abstract-without-concrete`, `showing-vs-telling`, `transition-coherence`, `register-mismatch`, `excessive-balance`, `redundant-thesis`, `marketing-template-cadence`, `sycophantic-tone`, `stakes-inflation`, `false-reframe`, `invented-concept-label`, `listicle-disguise`, `one-point-dilution`, `unsupported-claim`, `feature-tally`, `significance-puffing`, `artificial-cheerfulness`, `over-attribution`, `challenges-and-future-prospects`.
 
 **76 genre-specific LLM rules** across 39 leaves, merged into the prompt when `critique --genre <slug>` is set. Browse the full taxonomy at [pilcrow.ink/genres.html](https://pilcrow.ink/genres.html).
 
@@ -169,8 +171,8 @@ Phrase rules tokenize and stem before comparing, so `delve` / `delves` / `delvin
 
 ```
 engine/   the rules engine: 49 deterministic + 21 LLM base rules + per-genre extras (generated)
-cli/      the pilcrow binary and the skills subcommand
-skill/    the SKILL.md that pilcrow skills install copies into provider dirs
+cli/      the immaculate binary and the skills subcommand
+skill/    the SKILL.md that immaculate skills install copies into provider dirs
 docs/     the GitHub Pages site
 ```
 

@@ -1,6 +1,12 @@
+# Attribution
+
+immaculate is a fork of **pilcrow** (https://github.com/SamGalanakis/pilcrow) by Samuel Galanakis, licensed under MIT. The original MIT license is retained in `LICENSE`. immaculate builds on that foundation, adding a substance-class rule set and related skill changes; the bulk of the engine, CLI, genre taxonomy, and skill architecture are pilcrow's work.
+
+---
+
 # Notice
 
-pilcrow is MIT-licensed (see [LICENSE](LICENSE)).
+immaculate is MIT-licensed (see [LICENSE](LICENSE)).
 
 ## Acknowledgements
 
@@ -8,13 +14,13 @@ The skill architecture, routing rules, pin/unpin shortcut mechanism, and command
 
 Specifically, the following structural patterns are adapted from impeccable:
 
-- **Skill SKILL.md layout** — frontmatter (`user-invocable`, `argument-hint`, `allowed-tools`), routing rules section, absolute-bans inheritance to every subcommand, category-reflex (in pilcrow: genre-reflex) check applied across lenses.
+- **Skill SKILL.md layout** — frontmatter (`user-invocable`, `argument-hint`, `allowed-tools`), routing rules section, absolute-bans inheritance to every subcommand, category-reflex (in immaculate: genre-reflex) check applied across lenses.
 - **`reference/` directory pattern** — one playbook file per subcommand, plus `_*.md` cross-cutting topic files loaded by multiple commands.
-- **`scripts/load-context.mjs`** — walk-up loader that locates project context files (`VOICE.md` and `PILCROW.md` in pilcrow's case, `BRAND.md` and `PRODUCT.md` in impeccable's).
+- **`scripts/load-context.mjs`** — walk-up loader that locates project context files (`VOICE.md` and `PILCROW.md` in immaculate's case, `BRAND.md` and `PRODUCT.md` in impeccable's).
 - **`scripts/pin.mjs`** — pin/unpin shortcut mechanism that writes lightweight redirect skill files into each detected harness directory, with a marker comment so `unpin` only deletes shortcuts it created.
-- **`scripts/command-metadata.json`** — single-source-of-truth command list with `description`, `argumentHint`, and `category` per command. Used to drive the `{{command_hint}}` template substitution during `pilcrow skills install`.
+- **`scripts/command-metadata.json`** — single-source-of-truth command list with `description`, `argumentHint`, and `category` per command. Used to drive the `{{command_hint}}` template substitution during `immaculate skills install`.
 
-The substance of pilcrow's commands — the 49 deterministic rules, the 21 LLM-judged base rules, the 76 genre-specific LLM rules across 39 leaves, the six interpretive lenses (`polish`, `humanize`, `tighten`, `clarify`, `pace`, `lead`), and the four project commands (`teach`, `document`, `extract`, `craft`) — is original to pilcrow and anchored in classical style guides (Strunk & White, Zinsser, Williams, Pinker, Orwell, King) and, for the genre taxonomy, in named craft sources cited per leaf (Diátaxis for documentation modes, Allspaw/Hochstein/Cook for postmortems, McKee/Le Guin/Saunders for narrative, McKenzie/Larson for personal, Tufte/Duarte for presentations — see each leaf's References section in `skill/reference/genres/`).
+The substance of immaculate's commands — the 49 deterministic rules, the 21 LLM-judged base rules, the 76 genre-specific LLM rules across 39 leaves, the six interpretive lenses (`polish`, `humanize`, `tighten`, `clarify`, `pace`, `lead`), and the four project commands (`teach`, `document`, `extract`, `craft`) — is original to immaculate and anchored in classical style guides (Strunk & White, Zinsser, Williams, Pinker, Orwell, King) and, for the genre taxonomy, in named craft sources cited per leaf (Diátaxis for documentation modes, Allspaw/Hochstein/Cook for postmortems, McKee/Le Guin/Saunders for narrative, McKenzie/Larson for personal, Tufte/Duarte for presentations — see each leaf's References section in `skill/reference/genres/`).
 
 ## Argdown (referenced by `argue`)
 
@@ -22,7 +28,7 @@ The `argue` lens borrows marker conventions and an opt-in export format from [Ar
 
 ## OpenAI speech skill (used by `aloud`)
 
-The `aloud` lens depends on the [OpenAI speech skill](https://github.com/openai/skills/tree/main/skills/.curated/speech) (Apache 2.0) for text-to-speech generation. Pilcrow does not redistribute the skill; it detects an installed copy in the project's harness directories, and if absent, fetches a pinned snapshot into `/tmp/pilcrow/skills/speech/`.
+The `aloud` lens depends on the [OpenAI speech skill](https://github.com/openai/skills/tree/main/skills/.curated/speech) (Apache 2.0) for text-to-speech generation. Pilcrow does not redistribute the skill; it detects an installed copy in the project's harness directories, and if absent, fetches a pinned snapshot into `/tmp/immaculate/skills/speech/`.
 
 - Repository: `github.com/openai/skills`
 - Pinned SHA: `c25113bf4c64c8dba6bfe61acf06051d79aa43f6` (recorded 2026-05-12)
@@ -32,7 +38,7 @@ The pinned SHA is bumped deliberately in `skill/scripts/resolve-speech.mjs` and 
 
 ## Style-guide anchors
 
-The interpretive lenses cite specific style guides as their theoretical anchor. Those works are not redistributed; pilcrow's references summarize and apply principles from:
+The interpretive lenses cite specific style guides as their theoretical anchor. Those works are not redistributed; immaculate's references summarize and apply principles from:
 
 - William Strunk Jr. and E. B. White, *The Elements of Style*
 - William Zinsser, *On Writing Well*

@@ -7,10 +7,10 @@ aloud_default: false
 
 # academic
 
-Stub. Academic prose has its own conventions (abstract / method / results / discussion shape, dense citation, third-person register) that pilcrow's lens only partially addresses. This file exists so path inference resolves cleanly; full coverage is out of scope for now.
+Stub. Academic prose has its own conventions (abstract / method / results / discussion shape, dense citation, third-person register) that immaculate's lens only partially addresses. This file exists so path inference resolves cleanly; full coverage is out of scope for now.
 
 ## Demands
-- (no genre-specific Demands; covered partially by parent-less universal pilcrow)
+- (no genre-specific Demands; covered partially by parent-less universal immaculate)
 
 ## Forbids
 - (no genre-specific Forbids)

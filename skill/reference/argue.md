@@ -124,7 +124,7 @@ If the verdict is `missing`, the command proposes an action: "Consider addressin
 
 ## Argdown export
 
-Opt-in via `--argdown`. If passed, emit `<input>.argdown` next to the input file (or in `/tmp/pilcrow/argue/` if the input is stdin). Format follows the Argdown syntax:
+Opt-in via `--argdown`. If passed, emit `<input>.argdown` next to the input file (or in `/tmp/immaculate/argue/` if the input is stdin). Format follows the Argdown syntax:
 
 ```
 # <Thesis>

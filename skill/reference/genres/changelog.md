@@ -43,7 +43,7 @@ Reports a release to a user who wants to know whether to upgrade, what will brea
 - **name:** Feature-parade density
 - **severity:** warning
 - **description:** A release section stacks five or more bullets in identical parallel shape (`Added X.` / `Added Y.` / `Added Z.`) where most items are minor and the rhythm is doing the work of importance. The shape inflates a small release; collapse small items into a single line or move them under a subhead.
-- **positive:** "Added: webhook retry on 5xx (configurable via `retry.max`). Other small additions: `--quiet` flag on `init`, ESM export for `pilcrow/rules`, prettier error on missing `VOICE.md`."
+- **positive:** "Added: webhook retry on 5xx (configurable via `retry.max`). Other small additions: `--quiet` flag on `init`, ESM export for `immaculate/rules`, prettier error on missing `VOICE.md`."
 - **negative:** "Added a new feature. Added another new feature. Added a helpful new flag. Added improved error messaging. Added more polish to the CLI."
 
 ## References

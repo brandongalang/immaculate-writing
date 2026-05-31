@@ -1,12 +1,12 @@
 ---
-name: pilcrow
+name: immaculate
 description: Make your clanker your editor. A prose linter, a set of editor commands anchored in classical style guides (Strunk, Williams, Zinsser, Pinker, Orwell, King), and project commands for voice capture and drafting. Use when reviewing, polishing, drafting, or auditing markdown, HTML, or plain-text prose. AI-tell detection is one feature among many.
 version: 0.15.0
 user-invocable: true
 argument-hint: "[{{command_hint}}] [paths...]"
 allowed-tools:
-  - Bash(pilcrow *)
-  - Bash(npx pilcrow-ink *)
+  - Bash(immaculate *)
+  - Bash(npx immaculate-writing *)
   - Bash(node *)
   - Bash(python *)
   - Bash(python3 *)
@@ -22,9 +22,18 @@ allowed-tools:
 license: MIT
 ---
 
-# pilcrow ¶
+# immaculate ¶
 
 Turn the LLM in your harness into the editor it should be. Deterministic checks for the patterns regex can pin down. LLM-judged ones for what regex can't. Editor commands anchored in classical style guides. Project commands that capture your voice and apply it to new drafts. Catches AI tells as one feature among many. Detection-only; the engine never edits.
+
+## What immaculate is for
+
+Two goals, both legitimate:
+
+1. **Don't read as AI to a human.** Readers now judge writing the moment they spot a tell — an em-dash flourish, a `delve`, an `it's not X, it's Y`. That judgment is real and it sticks, so immaculate keeps flagging those surface tells (Classes 1–4 in the catalog) even as models change which words they favor. Avoiding them is craft, not deception.
+2. **Be genuinely better.** Surface-clean prose can still be hollow. The substance class (Class 5: significance-puffing, artificial cheerfulness, over-attribution, empty challenges-and-future-prospects) catches what slips past the word filters.
+
+What immaculate is **not**: a way to beat an automated AI detector. Those tools are unreliable and routinely misfire on non-native and neurodivergent writers, and "rewrite until the detector passes" is a losing game that also flattens voice. immaculate targets the human reader's judgment and the writing's actual quality, never a detector's score. When a finding says "this reads like AI," the fix is to restore what slop lacks — a specific, a stance, the writer's own voice — not to swap one safe word for another.
 
 ## Setup
 
@@ -42,7 +51,7 @@ Every editor or project command begins by loading shared context:
 node {{scripts_path}}/load-context.mjs
 ```
 
-The script returns JSON with `VOICE.md` (the writer's voice profile) if it exists at the project root, in `.pilcrow/`, or in `docs/`. Cache the result for the session; don't re-run within the same conversation.
+The script returns JSON with `VOICE.md` (the writer's voice profile) if it exists at the project root, in `.immaculate/`, or in `docs/`. Cache the result for the session; don't re-run within the same conversation.
 
 ### Voice-aware vs voice-neutral commands
 
@@ -54,7 +63,7 @@ Not every command needs a voice profile. The split:
 | **Voice-neutral** | `audit`, `lint`, `critique`, `rules`, `skills`, `verify`, `argue`, `pace`, `lead`, `aloud` | Run as normal. Voice isn't load-bearing for these. |
 | **Voice-producing** | `teach`, `document` | These create or refine `VOICE.md`. Don't suggest themselves. |
 
-If a voice-aware command runs without `VOICE.md`, the nudge is single-line, once per session: "Running without VOICE.md; proposals will use nearby-paragraph fallback. `{{command_prefix}}pilcrow teach` to set up a voice profile." Don't repeat.
+If a voice-aware command runs without `VOICE.md`, the nudge is single-line, once per session: "Running without VOICE.md; proposals will use nearby-paragraph fallback. `{{command_prefix}}immaculate teach` to set up a voice profile." Don't repeat.
 
 ## Absolute writing bans
 
@@ -85,7 +94,7 @@ Every editor command applies this as part of its interpretation. A finding align
 Every editor and project command applies these without loading a reference. They override any single-rule finding.
 
 1. **Voice trumps rule.** A rule firing on the writer's deliberate, repeated choice is not a finding; it's a category error. The em-dash density rule on a writer who uses em-dashes throughout is voice. Demote to `info` or skip; `VOICE.md` `exceptions` whitelists explicitly.
-2. **Command output ≠ raw audit.** A command that returns the same shape as `pilcrow audit` has failed. Each command interprets; each has its own report structure defined in its reference file.
+2. **Command output ≠ raw audit.** A command that returns the same shape as `immaculate audit` has failed. Each command interprets; each has its own report structure defined in its reference file.
 3. **Propose, don't edit.** Findings and rewrites are candidates. The writer (or an agent acting for them) decides. The engine never modifies prose.
 4. **Match the writer's voice in rewrites.** Draw vocabulary and rhythm from adjacent paragraphs; contractions if they contract, long sentences if they run long, their recurring metaphor domain (sports, cooking, infrastructure). `VOICE.md` `signatures` names habits to preserve.
 5. **Ship-blockers and taste-calls are different.** Some findings must be fixed before publish (AI fossils, citation artifacts, sycophant openers, buried lede). Some are reasonable taste a different writer would keep. Editor commands triage; they never treat all findings as critical.
@@ -156,11 +165,11 @@ If the test fails, the fix is the same as for the prose: cut the hedges, take a 
 
 ## Routing rules
 
-Process the argument string `$ARG` (everything after `{{command_prefix}}pilcrow`) like this:
+Process the argument string `$ARG` (everything after `{{command_prefix}}immaculate`) like this:
 
-1. **`$ARG` is empty (bare invocation)**: enter triage mode. Don't render the menu; don't shell out to `pilcrow` yet. Instead:
+1. **`$ARG` is empty (bare invocation)**: enter triage mode. Don't render the menu; don't shell out to `immaculate` yet. Instead:
    - **Find the prose.** In priority order: a file the user has open or has read recently in the conversation, prose pasted directly into the conversation, a path or URL the user has named. If you can't identify a target with reasonable confidence, ask "what should I take a look at?". If the user has no target in mind, fall through to the `help` path below.
-   - **Take stock.** Load shared context via `node {{scripts_path}}/load-context.mjs` (apply `VOICE.md` if present). Run `pilcrow lint <target>` for a deterministic baseline. Read enough of the prose to also notice things lint can't see: a buried lede, a flat opener, an argument with no counter, the wrong genre register, no stakes in the middle.
+   - **Take stock.** Load shared context via `node {{scripts_path}}/load-context.mjs` (apply `VOICE.md` if present). Run `immaculate lint <target>` for a deterministic baseline. Read enough of the prose to also notice things lint can't see: a buried lede, a flat opener, an argument with no counter, the wrong genre register, no stakes in the middle.
    - **Identify the genre.** Use `VOICE.md` `genre` if present, else infer from filename/path; see the full inference table in `reference/_genres.md`. Common patterns: `posts/`/`essays/` → essay, `docs/tutorials/` → tutorial, `docs/reference/` → reference-docs, `docs/how-to/` → how-to, `docs/explanation/` → explanation, `README.md` → readme, `postmortems/` → postmortem, `changelog.md` → changelog, `memos/`/`rfcs/` → memo, `marketing/landing/` → landing, `press/` → press-release, `about*.md` → about-page, `errors/` → error-message, `cv.md`/`resume.md` → cv, `tweets/`/`social/` → social-post, `decks/` → deck, `fiction/`/`stories/` → fiction. Genre is the strongest signal for which commands to suggest.
    - **Propose an ordered plan.** Pick 2–4 commands from the table below, in the order they should run. Give one line of rationale per step, anchored in what you actually noticed, not generic advice. Example: "`lead` → the hero is scope-before-claim and the real thesis is in paragraph 3; `tighten` → middle is heavy with copula-dodge and zombie nouns; `polish` → triage what remains."
 
@@ -176,31 +185,31 @@ Process the argument string `$ARG` (everything after `{{command_prefix}}pilcrow`
    | **social/** | social-post, social-thread | `lead` → `tighten` → `polish` | First 7 words decide; cut hooks that don't deliver. |
    | **personal/** | cv, cover-letter, bio | `tighten` → `verify` → `polish` | Terse; auditable claims; specifics over adjectives. |
    | **presentations/** | deck, speaker-notes | `clarify` → `tighten` → `polish` | One idea per slide; signage not paragraph. |
-   | **narrative/** | fiction, memoir, script | `pace` → `humanize` (if AI tells dominate); else light hand | Many pilcrow rules fire on intentional craft here; tread carefully. |
+   | **narrative/** | fiction, memoir, script | `pace` → `humanize` (if AI tells dominate); else light hand | Many immaculate rules fire on intentional craft here; tread carefully. |
 
-   The defaults are a starting point. If `pilcrow lint` shows a different dominant problem (e.g., `buried-lede` in a memo, `claim-without-support` in an essay), promote that command earlier in the sequence.
+   The defaults are a starting point. If `immaculate lint` shows a different dominant problem (e.g., `buried-lede` in a memo, `claim-without-support` in an essay), promote that command earlier in the sequence.
 
    - **Gate on confirmation.** End with "run the first one?" and wait for approval before executing the sequence. The plan is a proposal; the writer can reorder, skip, or substitute.
 
 2. **First word is `help`, `?`, `-h`, or `--help`**: render the command table below and ask which subcommand the user wants. Don't run anything.
 3. **First word is a CLI subcommand** (`audit`, `lint`, `critique`, `rules`, `skills`):
-   - If a target/path follows, shell out: `pilcrow <subcommand> <rest>` via Bash.
+   - If a target/path follows, shell out: `immaculate <subcommand> <rest>` via Bash.
    - If nothing follows AND no recent prose is in conversation, ask "what should I `<subcommand>`?". Do not shell out with no input.
-   - If nothing follows BUT recent prose is in the conversation, pipe that text via `printf '%s' "..." | pilcrow <subcommand>` and report findings.
+   - If nothing follows BUT recent prose is in the conversation, pipe that text via `printf '%s' "..." | immaculate <subcommand>` and report findings.
 4. **First word is an editor or project command** (`polish`, `humanize`, `tighten`, `clarify`, `pace`, `lead`, `verify`, `aloud`, `argue`, `teach`, `document`, `craft`):
    - Load shared context via `node {{scripts_path}}/load-context.mjs` (skip if already cached this session).
    - Load `reference/<command>.md` from this skill's directory.
    - Also load any cross-cutting reference files that command's playbook names (`reference/_*.md`).
    - **Identify the active genre and surface it.** Read `VOICE.md` `genre:` if present; otherwise infer from filename/path via the table in `reference/_genres.md`. If the genre was *inferred* (not authored in `VOICE.md`), tell the writer one line before proceeding (e.g., `Treating this as [<slug>], push back if wrong.`) and wait for confirmation. If they correct, use the corrected slug for everything downstream. Don't re-prompt within the same file in this session, and don't surface for `VOICE.md`-authoritative genres.
    - **Load the genre leaf.** Read `reference/genres/<slug>.md` for genre-specific Demands / Forbids / Tolerates / Common AI tells / LLM lint additions. These flow into the command's reasoning; proposal-ritual gates, finding triage, rewrite voice.
-   - **Pass `--genre <slug>` to `critique`.** When shelling out to `pilcrow critique <target>`, pass `--genre <slug>` so genre-specific LLM rules merge into the prompt alongside the 21 base rules.
+   - **Pass `--genre <slug>` to `critique`.** When shelling out to `immaculate critique <target>`, pass `--genre <slug>` so genre-specific LLM rules merge into the prompt alongside the 25 base rules.
    - Follow the playbook end-to-end. Each command defines its own procedure, rubric, and output shape.
-   - Editor commands use `pilcrow lint <target>` and `pilcrow critique <target> --genre <slug>` for input; the command interprets the findings through the loaded references.
+   - Editor commands use `immaculate lint <target>` and `immaculate critique <target> --genre <slug>` for input; the command interprets the findings through the loaded references.
    - Project commands (teach, document, craft) also read or write project files (`VOICE.md`, `drafts/`). Follow the reference file's explicit gating; never write to disk without confirmation.
    - Do not produce raw audit output for an editor command; that's what `audit` is for. An editor command that returns the same shape as `audit` has failed.
 5. **First word doesn't match anything**: disambiguate by content:
-   - If `$ARG` resolves to an existing path on disk: treat as a path and run `pilcrow audit $ARG`.
-   - Otherwise: treat the entire `$ARG` as prose and pipe it: `printf '%s' "$ARG" | pilcrow audit`.
+   - If `$ARG` resolves to an existing path on disk: treat as a path and run `immaculate audit $ARG`.
+   - Otherwise: treat the entire `$ARG` as prose and pipe it: `printf '%s' "$ARG" | immaculate audit`.
 6. **Typos**: if the first word looks like a misspelled command (≤2 char edit distance), confirm before running.
 
 Subcommands map 1:1 to the CLI binary. Pass flags through verbatim (`--ignore-quoted`, `--json`, `--rules=id,id`, `--all`, `--provider=.x`).
@@ -213,7 +222,7 @@ Subcommands map 1:1 to the CLI binary. Pass flags through verbatim (`--ignore-qu
 |---|---|---|
 | `audit [paths...]` | Run the 49-rule deterministic catalog, human-readable | `--ignore-quoted` |
 | `lint [paths...]` | Same scan, JSON output for piping | `--ignore-quoted` |
-| `critique [path]` | Print an LLM-critique prompt for the 21 base rules regex can't catch; merges genre-specific rules when `--genre` is passed | `--rules=id,id`, `--genre=<slug>` |
+| `critique [path]` | Print an LLM-critique prompt for the 25 base rules regex can't catch; merges genre-specific rules when `--genre` is passed | `--rules=id,id`, `--genre=<slug>` |
 | `rules` | List every rule with id, severity, description | `--json` |
 | `skills <install\|update\|check>` | Install or refresh the skill in `.claude/`, `.cursor/`, etc. | `--all`, `--provider=.x` |
 
@@ -241,14 +250,14 @@ Subcommands map 1:1 to the CLI binary. Pass flags through verbatim (`--ignore-qu
 
 ## Pin / unpin
 
-Turn `{{command_prefix}}pilcrow polish` into `{{command_prefix}}polish` (and back). Useful for commands the writer repeats on every piece.
+Turn `{{command_prefix}}immaculate polish` into `{{command_prefix}}polish` (and back). Useful for commands the writer repeats on every piece.
 
 ```bash
 node {{scripts_path}}/pin.mjs pin polish
 node {{scripts_path}}/pin.mjs unpin polish
 ```
 
-The script writes a redirect skill into every harness directory where `pilcrow` is installed. Run `unpin` to remove. Pinned skills carry a marker comment, so `unpin` only deletes shortcuts it created; never user-owned skills with the same name.
+The script writes a redirect skill into every harness directory where `immaculate` is installed. Run `unpin` to remove. Pinned skills carry a marker comment, so `unpin` only deletes shortcuts it created; never user-owned skills with the same name.
 
 ## Cross-cutting references
 
@@ -271,13 +280,13 @@ Universal writing laws and the editor reflexes / proposal ritual / slop test are
 node {{scripts_path}}/resolve-speech.mjs
 ```
 
-It checks `.claude/skills/speech/`, `.cursor/skills/speech/`, etc. for an installed copy; if none, it fetches the skill at a pinned SHA into `/tmp/pilcrow/skills/speech/`. Either path returns the directory where `scripts/text_to_speech.py` lives.
+It checks `.claude/skills/speech/`, `.cursor/skills/speech/`, etc. for an installed copy; if none, it fetches the skill at a pinned SHA into `/tmp/immaculate/skills/speech/`. Either path returns the directory where `scripts/text_to_speech.py` lives.
 
 `aloud` requires `OPENAI_API_KEY` to be set in the environment. The command checks for it at session start and points you at the speech skill's instructions if it's missing.
 
 ## Output shape (for piping)
 
-`pilcrow lint` returns JSON like:
+`immaculate lint` returns JSON like:
 
 ```json
 {
@@ -302,7 +311,7 @@ It checks `.claude/skills/speech/`, `.cursor/skills/speech/`, etc. for an instal
 }
 ```
 
-`pilcrow critique` emits a single prompt the model evaluates; the model returns findings in the same `Finding` shape.
+`immaculate critique` emits a single prompt the model evaluates; the model returns findings in the same `Finding` shape.
 
 ## Don't auto-apply suggestions
 

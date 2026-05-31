@@ -83,7 +83,7 @@ Rules at parent level apply to every child leaf. Leaves never restate these; the
 - consistent narrator and POV across the piece
 - scene grounded in sensory specifics (sight, sound, texture, breath)
 - pacing varies with tension; sentence and paragraph length follow the scene's pulse
-- many pilcrow rules fire on intentional craft here (em-dash density, fragments, repetition); `VOICE.md exceptions` should be aggressive
+- many immaculate rules fire on intentional craft here (em-dash density, fragments, repetition); `VOICE.md exceptions` should be aggressive
 
 ### argumentative/
 - one thesis the writer believes, named in the first scroll
@@ -184,12 +184,12 @@ If `VOICE.md` `genre:` is unset, infer from filename / directory:
 
 ## How editor commands use this file
 
-`clarify`, `lead`, `document`, `craft`, `argue`, `verify`, `aloud`, `humanize`, `polish` consult genre. The walk: leaf → parent → universal pilcrow (cadence theory, ai-tell catalog, readers). A finding promoted by the genre's cliché check (see `SKILL.md` "Genre-reflex check") gets surfaced first.
+`clarify`, `lead`, `document`, `craft`, `argue`, `verify`, `aloud`, `humanize`, `polish` consult genre. The walk: leaf → parent → universal immaculate (cadence theory, ai-tell catalog, readers). A finding promoted by the genre's cliché check (see `SKILL.md` "Genre-reflex check") gets surfaced first.
 
-Per-leaf detail lives in `skill/reference/genres/<slug>.md`. Each leaf carries its own Demands / Forbids / Tolerates / Common AI tells / LLM lint additions. **Universal pilcrow is never restated** in a leaf; if a rule lives in `_ai-tell-catalog.md`, `_cadence-theory.md`, `_readers.md`, or in the parent's "Cross-genre conventions" section above, leaves don't repeat it.
+Per-leaf detail lives in `skill/reference/genres/<slug>.md`. Each leaf carries its own Demands / Forbids / Tolerates / Common AI tells / LLM lint additions. **Universal immaculate is never restated** in a leaf; if a rule lives in `_ai-tell-catalog.md`, `_cadence-theory.md`, `_readers.md`, or in the parent's "Cross-genre conventions" section above, leaves don't repeat it.
 
 ### What every editor command must do
 
 1. **Load the active leaf** at `genres/<slug>.md` so the genre-specific Demands / Forbids / Tolerates / Common AI tells / LLM lint additions flow into the command's reasoning.
-2. **Pass `--genre <slug>`** when shelling out to `pilcrow critique` so the leaf's LLM lint additions merge into the critique prompt alongside the 21 base rules.
+2. **Pass `--genre <slug>`** when shelling out to `immaculate critique` so the leaf's LLM lint additions merge into the critique prompt alongside the 21 base rules.
 3. **Surface the genre to the writer** if it was *inferred* (not authored in `VOICE.md`): one line, `Treating this as [<slug>], push back if wrong.` Wait for confirmation. The writer is the authority; this hands them the steering wheel before the command spends tokens on the wrong frame. Don't re-prompt within the same file in this session.

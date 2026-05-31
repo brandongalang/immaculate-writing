@@ -19,7 +19,7 @@ Universal laws and the editor slop test (in the parent `SKILL.md`) apply by defa
 ## Procedure
 
 1. Load `VOICE.md` via `scripts/load-context.mjs`. Read the `genre` field; it sets the evidence bar.
-2. Run `pilcrow critique <target>` against the new `unsupported-claim` rule (plus any other LLM rules the writer wants).
+2. Run `immaculate critique <target>` against the new `unsupported-claim` rule (plus any other LLM rules the writer wants).
 3. Walk the prose. For each sentence, ask: **does this carry a number, date, named entity, comparative, or factual assertion that the piece's argument relies on?**
    - If no, skip it.
    - If yes, treat it as a candidate.
@@ -64,7 +64,7 @@ If `VOICE.md` `genre` is unset, default to the essay bar.
 
 ## What `verify` does NOT flag
 
-- **Rhetorical claims.** The thing the piece *argues*, not facts the piece *relies* on. "I think X" is the writer's job, not pilcrow's.
+- **Rhetorical claims.** The thing the piece *argues*, not facts the piece *relies* on. "I think X" is the writer's job, not immaculate's.
 - **Common knowledge.** "Water is wet"; "Python is a programming language"; "GPT was released by OpenAI". The reader doesn't need a citation.
 - **Author opinion** marked as opinion. "I prefer Y over Z because…" is the writer's stance, not an unsupported claim.
 - **Hedged claims that are honest about uncertainty.** "We didn't measure exactly, but the latency improvement felt substantial" tells the reader the basis is anecdotal. That's a valid move, not a hedge to flag.

@@ -31,19 +31,19 @@ const PROVIDER_DIRS = [
   ".github",
 ];
 
-const SKILL_FOLDER = "pilcrow";
+const SKILL_FOLDER = "immaculate";
 
 const SUBSTITUTABLE_EXTENSIONS = new Set([".md"]);
 
-// Sub-skill names pilcrow installed in the past but no longer ships.
+// Sub-skill names immaculate installed in the past but no longer ships.
 // Add an entry here when renaming or merging a sub-skill or pinned shortcut.
 // Each entry is the FOLDER NAME under `.<provider>/skills/`. The sweep verifies
-// the folder is pilcrow-owned (its SKILL.md mentions "pilcrow") before deleting,
+// the folder is immaculate-owned (its SKILL.md mentions "immaculate") before deleting,
 // so user-owned skills with the same name are safe.
 const DEPRECATED_SUB_SKILLS: string[] = [
   // Examples for the future:
   // "humanize-old",       // renamed to humanize in vX.Y
-  // "extract",            // folded into /pilcrow extract in vX.Y
+  // "extract",            // folded into /immaculate extract in vX.Y
 ];
 
 interface CommandMetaEntry {
@@ -174,15 +174,15 @@ function hashSkillDir(dir: string, applySubs: Record<string, string> | null): st
   return overall.digest("hex").slice(0, 12);
 }
 
-// True iff the directory looks like a pilcrow-owned skill: its SKILL.md
-// frontmatter names it `pilcrow`. Guards against deleting unrelated user
+// True iff the directory looks like a immaculate-owned skill: its SKILL.md
+// frontmatter names it `immaculate`. Guards against deleting unrelated user
 // skills with a name that collides with a deprecated entry.
 function isPilcrowSkill(skillDir: string): boolean {
   const md = join(skillDir, "SKILL.md");
   if (!existsSync(md)) return false;
   try {
     const content = readFileSync(md, "utf8");
-    return /^name:\s*pilcrow\b/m.test(content) || /\bpilcrow\b/i.test(content.slice(0, 800));
+    return /^name:\s*immaculate\b/m.test(content) || /\bimmaculate\b/i.test(content.slice(0, 800));
   } catch {
     return false;
   }
@@ -251,15 +251,15 @@ function formatStatus(provider: string, st: SkillStatus, pkgVer: string): string
     case "clean":
       return `  ${path}  v${st.version}  ✓ clean`;
     case "outdated":
-      return `  ${path}  v${st.version} → v${pkgVer}  ↑ run \`pilcrow skills update\``;
+      return `  ${path}  v${st.version} → v${pkgVer}  ↑ run \`immaculate skills update\``;
     case "modified":
       return `  ${path}  v${st.version}  ✎ locally modified (use --force to overwrite)`;
   }
 }
 
 // Remove every deprecated sub-skill folder from every harness `skills/` dir
-// under `root`. Only deletes if the folder is pilcrow-owned (its SKILL.md
-// names `pilcrow`). Returns the absolute paths it deleted.
+// under `root`. Only deletes if the folder is immaculate-owned (its SKILL.md
+// names `immaculate`). Returns the absolute paths it deleted.
 function sweepDeprecatedSubSkills(root: string): string[] {
   const deleted: string[] = [];
   if (DEPRECATED_SUB_SKILLS.length === 0) return deleted;
@@ -347,7 +347,7 @@ export function cmdUpdate(args: string[]): number {
     existsSync(join(root, d, "skills", SKILL_FOLDER)),
   );
   if (installed.length === 0 && !opts.providers && !opts.all) {
-    console.log("Nothing to update. Run `pilcrow skills install` first.");
+    console.log("Nothing to update. Run `immaculate skills install` first.");
     return 0;
   }
   return cmdInstall(args);
@@ -362,8 +362,8 @@ export function cmdCheck(): number {
     existsSync(join(root, d, "skills", SKILL_FOLDER, "SKILL.md")),
   );
   if (installed.length === 0) {
-    console.log("pilcrow skill is not installed in this project.");
-    console.log("Run `pilcrow skills install` to install.");
+    console.log("immaculate skill is not installed in this project.");
+    console.log("Run `immaculate skills install` to install.");
     return 0;
   }
   let anyStale = false;
@@ -377,7 +377,7 @@ export function cmdCheck(): number {
   const swept = previewDeprecatedSweep(root);
   if (swept.length > 0) {
     console.log("");
-    console.log("Deprecated installs detected. Run `pilcrow skills cleanup`:");
+    console.log("Deprecated installs detected. Run `immaculate skills cleanup`:");
     for (const path of swept) console.log(`  ${relative(root, path)}`);
   }
   return anyStale ? 0 : 0;
@@ -411,7 +411,7 @@ export function cmdCleanup(): number {
   const root = findProjectRoot();
   const swept = sweepDeprecatedSubSkills(root);
   if (swept.length === 0) {
-    console.log("No deprecated pilcrow skill installs found.");
+    console.log("No deprecated immaculate skill installs found.");
     return 0;
   }
   console.log(`Removed ${swept.length} deprecated install${swept.length === 1 ? "" : "s"}:`);
@@ -420,41 +420,41 @@ export function cmdCleanup(): number {
 }
 
 export function cmdSkillsHelp(): number {
-  console.log(`pilcrow skills: manage the skill in your AI harness
+  console.log(`immaculate skills: manage the skill in your AI harness
 
-  pilcrow skills install [--provider=.cursor ...] [--all] [--force]
+  immaculate skills install [--provider=.cursor ...] [--all] [--force]
         Install skill/ into each detected provider directory's skills/
         --provider=.NAME    install only into this provider (repeatable)
         --all               install into every supported provider
         --force, -f         overwrite even if the installed copy was edited locally
 
-  pilcrow skills update [flags]
+  immaculate skills update [flags]
         Re-install the latest copy of the skill (use after \`npm update -g\`).
         Accepts the same flags as install. Skips copies that are already
         clean at the current version; warns on locally-edited copies unless
         --force is passed.
 
-  pilcrow skills check
+  immaculate skills check
         Show installed versions + content-hash status side-by-side with
         the package. Marks each install as clean / outdated / locally
         modified, and lists any deprecated installs to clean up.
 
-  pilcrow skills cleanup
-        Remove pilcrow skill folders that pilcrow itself shipped under a
+  immaculate skills cleanup
+        Remove immaculate skill folders that immaculate itself shipped under a
         deprecated name (after a rename or merge). Verifies each candidate
-        is pilcrow-owned before deleting; user-owned skills with the same
+        is immaculate-owned before deleting; user-owned skills with the same
         folder name are left alone.
 
-  pilcrow skills help
+  immaculate skills help
         Show this message
 
 Supported providers: ${PROVIDER_DIRS.join(", ")}
 
-Tip: install pilcrow once globally, then run \`pilcrow skills install\`
+Tip: install immaculate once globally, then run \`immaculate skills install\`
 in any project to drop the skill into the right place.
 
-  npm install -g pilcrow-ink
-  cd your-project && pilcrow skills install
+  npm install -g immaculate-writing
+  cd your-project && immaculate skills install
 `);
   return 0;
 }

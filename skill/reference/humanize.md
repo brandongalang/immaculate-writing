@@ -17,8 +17,8 @@ Universal laws, the proposal ritual, and the editor slop test (in the parent `SK
 
 ## Procedure
 
-1. Run `pilcrow lint <target>`. Filter findings to those that match a class in [_ai-tell-catalog.md](_ai-tell-catalog.md).
-2. For each AI tell, classify by class (vocabulary, cadence, template, fossil).
+1. Run `immaculate lint <target>` for the surface classes (vocabulary, cadence, template, fossil). For the substance class, run `immaculate critique <target>` — those rules are LLM-judged, not regex. Filter findings to those that match a class in [_ai-tell-catalog.md](_ai-tell-catalog.md).
+2. For each AI tell, classify by class (vocabulary, cadence, template, fossil, substance).
 3. Read the writer's adjacent paragraphs (3–4 sentences before and after each finding) to find their voice. Cite the location of the voice-match in your proposal.
 4. Propose a rewrite tailored to the class, running each proposed rewrite through the **proposal ritual** in `SKILL.md` (list first three → reject reflexes → cross-check genre → anchor in voice → ship what survives).
 5. Apply the **editor slop test** to the finished report before emitting.
@@ -36,6 +36,9 @@ The whole-passage shape changes. A bullet list where every item is `**Bold:** de
 
 ### Fossil — delete
 No rewrite. Always delete. Class 4 tells in [_ai-tell-catalog.md](_ai-tell-catalog.md) never appear in publishable prose.
+
+### Substance — add a specific or cut
+The hollow ones: significance-puffing, artificial cheerfulness, over-attribution, challenges-and-future-prospects. No synonym swap fixes these. Either ground the claim in a concrete specific the writer can supply (a name, number, date, lived detail) or cut it. If the writer can't supply the specific, that *is* the finding: the sentence is empty. Surfaced by `immaculate critique`, not lint.
 
 ## Output shape
 
@@ -58,6 +61,10 @@ No rewrite. Always delete. Class 4 tells in [_ai-tell-catalog.md](_ai-tell-catal
 1. line:col `<rule-id>` — <pattern>
    → <full proposed rewrite of the affected passage>
 
+## Substance gaps (N)
+1. line:col `<rule-id>` — <what's hollow>
+   → ADD <the specific the writer must supply>, or CUT
+
 ## Voice notes
 - The writer uses <observation>. Rewrites preserved it.
 - The writer uses <observation>. Watch for AI tells creeping into this.
@@ -70,3 +77,4 @@ No rewrite. Always delete. Class 4 tells in [_ai-tell-catalog.md](_ai-tell-catal
 - **Mechanical parallel-triplet removal.** Strunk-style parallelism is good writing in moderation. The flag fires on density, not single instances.
 - **Humanizing into invisibility.** After rewrites, re-read: does the prose still have texture, or did it flatten?
 - **Confusing register with AI-ness.** Formal writing is allowed to be formal. The tell is template and fossil, not register.
+- **Quieting a puffed phrase instead of grounding it.** `stands as a testament to growth` → `shows growth` still says nothing. The substance fix is the missing specific (the number, the name) or a cut, never a softer adjective.

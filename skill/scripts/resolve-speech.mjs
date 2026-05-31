@@ -1,7 +1,7 @@
 /**
- * Locate the OpenAI speech skill that pilcrow's `aloud` lens depends on for
+ * Locate the OpenAI speech skill that immaculate's `aloud` lens depends on for
  * TTS. If installed in any harness directory below the cwd, return its path.
- * Otherwise fetch a pinned snapshot into /tmp/pilcrow/skills/speech/ and
+ * Otherwise fetch a pinned snapshot into /tmp/immaculate/skills/speech/ and
  * return that.
  *
  * Output (JSON to stdout):
@@ -30,7 +30,7 @@ import { execSync, spawnSync } from 'node:child_process';
 const PINNED_SHA = 'c25113bf4c64c8dba6bfe61acf06051d79aa43f6';
 const REPO = 'openai/skills';
 const SKILL_SUBPATH = 'skills/.curated/speech';
-const CACHE_ROOT = path.join(os.tmpdir(), 'pilcrow', 'skills', 'speech');
+const CACHE_ROOT = path.join(os.tmpdir(), 'immaculate', 'skills', 'speech');
 
 const PROVIDER_DIRS = [
   '.claude', '.cursor', '.gemini', '.agents', '.opencode',

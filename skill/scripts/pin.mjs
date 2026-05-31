@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
- * Pin/unpin pilcrow sub-commands as standalone skill shortcuts.
+ * Pin/unpin immaculate sub-commands as standalone skill shortcuts.
  *
  * Usage:
  *   node <scripts_path>/pin.mjs pin <command>
  *   node <scripts_path>/pin.mjs unpin <command>
  *
- * `pin polish` creates a lightweight /polish skill that redirects to /pilcrow polish.
+ * `pin polish` creates a lightweight /polish skill that redirects to /immaculate polish.
  * `unpin polish` removes that shortcut.
  *
  * The script discovers harness directories (.claude/skills, .cursor/skills, etc.)
@@ -24,7 +24,7 @@ const HARNESS_DIRS = [
   '.trae', '.trae-cn', '.pi', '.opencode', '.kiro', '.rovodev', '.qoder', '.github',
 ];
 
-const PIN_MARKER = '<!-- pilcrow-pinned-skill -->';
+const PIN_MARKER = '<!-- immaculate-pinned-skill -->';
 
 function findProjectRoot(startDir = process.cwd()) {
   let dir = resolve(startDir);
@@ -47,8 +47,8 @@ function findHarnessDirs(projectRoot) {
   const dirs = [];
   for (const harness of HARNESS_DIRS) {
     const skillsDir = join(projectRoot, harness, 'skills');
-    const pilcrowDir = join(skillsDir, 'pilcrow');
-    if (existsSync(pilcrowDir)) {
+    const immaculateDir = join(skillsDir, 'immaculate');
+    if (existsSync(immaculateDir)) {
       dirs.push(skillsDir);
     }
   }
@@ -64,7 +64,7 @@ function loadCommandMetadata() {
 }
 
 function generatePinnedSkill(command, metadata) {
-  const desc = metadata[command]?.description || `Shortcut for /pilcrow ${command}.`;
+  const desc = metadata[command]?.description || `Shortcut for /immaculate ${command}.`;
   const hint = metadata[command]?.argumentHint || '[target]';
 
   return `---
@@ -76,9 +76,9 @@ user-invocable: true
 
 ${PIN_MARKER}
 
-This is a pinned shortcut for \`/pilcrow ${command}\`.
+This is a pinned shortcut for \`/immaculate ${command}\`.
 
-Invoke /pilcrow ${command}, passing along any arguments provided here, and follow its instructions.
+Invoke /immaculate ${command}, passing along any arguments provided here, and follow its instructions.
 `;
 }
 
@@ -87,8 +87,8 @@ function pin(command, projectRoot) {
   const harnessDirs = findHarnessDirs(projectRoot);
 
   if (harnessDirs.length === 0) {
-    console.log('No harness directories with pilcrow installed found.');
-    console.log('Run `pilcrow skills install` first.');
+    console.log('No harness directories with immaculate installed found.');
+    console.log('Run `immaculate skills install` first.');
     return false;
   }
 
@@ -146,7 +146,7 @@ function unpin(command, projectRoot) {
 
   if (removed > 0) {
     console.log(`\nUnpinned '${command}' from ${removed} location(s).`);
-    console.log(`Use /pilcrow ${command} to access it.`);
+    console.log(`Use /immaculate ${command} to access it.`);
   } else {
     console.log(`No pinned '${command}' shortcut found.`);
   }

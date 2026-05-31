@@ -71,10 +71,10 @@ function collectFiles(paths: string[]): string[] {
 
 function readStdin(): string {
   if (process.stdin.isTTY) {
-    console.error("pilcrow: no paths given and stdin is a terminal.");
+    console.error("immaculate: no paths given and stdin is a terminal.");
     console.error("Either pass a file/directory, or pipe text:");
-    console.error("  pilcrow audit drafts/post.md");
-    console.error("  echo 'Let me delve into…' | pilcrow audit");
+    console.error("  immaculate audit drafts/post.md");
+    console.error("  echo 'Let me delve into…' | immaculate audit");
     process.exit(2);
   }
   return readFileSync(0, "utf8");
@@ -219,27 +219,27 @@ function cmdRules(args: ParsedArgs): number {
 }
 
 function cmdHelp(): number {
-  console.log(`pilcrow ¶  mark up prose before it ships
+  console.log(`immaculate ¶  mark up prose before it ships
 
 Usage:
-  pilcrow audit [paths...] [--ignore-quoted]   Detect findings, human-readable output
-  pilcrow lint  [paths...] [--ignore-quoted]   Detect findings, JSON output for LLM consumption
-  pilcrow critique [path] [--genre slug]       Print an LLM-critique prompt for the given file/stdin
-  pilcrow rules [--json]                       List every rule (deterministic + LLM-judged)
-  pilcrow skills <subcommand>                  Install or update the skill in your AI harness
-  pilcrow help
+  immaculate audit [paths...] [--ignore-quoted]   Detect findings, human-readable output
+  immaculate lint  [paths...] [--ignore-quoted]   Detect findings, JSON output for LLM consumption
+  immaculate critique [path] [--genre slug]       Print an LLM-critique prompt for the given file/stdin
+  immaculate rules [--json]                       List every rule (deterministic + LLM-judged)
+  immaculate skills <subcommand>                  Install or update the skill in your AI harness
+  immaculate help
 
 Flags:
   --ignore-quoted   Mask content inside straight or curly double quotes before matching,
                     so prose discussing AI tells doesn't trigger its own rules.
 
 Install once globally:
-  npm install -g pilcrow-ink
-  cd your-project && pilcrow skills install
+  npm install -g immaculate-writing
+  cd your-project && immaculate skills install
 
 Or per-project without installing:
-  npx pilcrow-ink skills install
-  npx pilcrow-ink audit drafts/
+  npx immaculate-writing skills install
+  npx immaculate-writing audit drafts/
 
 Reads stdin if no paths are given. File extensions scanned: ${EXTENSIONS.join(", ")}.
 Detection-only; nothing is ever auto-modified. The LLM decides what to change.

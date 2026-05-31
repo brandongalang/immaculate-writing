@@ -1,6 +1,6 @@
 # craft
 
-End-to-end essay or post writing with pilcrow at every gate. Four phases (**shape**, **draft**, **critique**, **polish**), each with an explicit confirmation step.
+End-to-end essay or post writing with immaculate at every gate. Four phases (**shape**, **draft**, **critique**, **polish**), each with an explicit confirmation step.
 
 Different writers draft differently. King writes to discover. Zinsser builds paragraph by paragraph. Some writers outline tightly before a sentence lands. Others let the model produce a first pass and rewrite from there. `craft` runs one of four phase-2 variants based on the writer's method. Phases 1, 3, and 4 are method-agnostic.
 
@@ -22,7 +22,7 @@ The four methods are not a hierarchy. They are kinds of writer.
 
 ## Procedure
 
-`craft` takes a single argument: `/pilcrow craft "<topic or assignment>"`. The flow runs four phases. Each phase ends with a confirmation gate the writer must clear before the next phase starts.
+`craft` takes a single argument: `/immaculate craft "<topic or assignment>"`. The flow runs four phases. Each phase ends with a confirmation gate the writer must clear before the next phase starts.
 
 ### Pick the method
 
@@ -82,7 +82,7 @@ If "change", adjust and re-confirm. If "scrap", restart Phase 1 with a new round
 
 The model writes a first draft following the outline. The writer sees it whole.
 
-The model does not run any pilcrow rules yet. The brief and outline are the only context (plus VOICE.md if present).
+The model does not run any immaculate rules yet. The brief and outline are the only context (plus VOICE.md if present).
 
 After the draft, emit it as-is. **Gate:** "Reads broadly right, or pivot the angle?"
 
@@ -122,13 +122,13 @@ After the draft, emit it with a header:
 
 **Gate:** the writer pastes or describes their rewrite (whole, or paragraph by paragraph). The flow only advances to Phase 3 once the writer's rewrite is in hand.
 
-### Phase 3 — critique (pilcrow + LLM)
+### Phase 3 — critique (immaculate + LLM)
 
-Method-agnostic. Run the full pilcrow stack on the draft (whoever wrote it):
+Method-agnostic. Run the full immaculate stack on the draft (whoever wrote it):
 
 ```
-pilcrow lint /tmp/craft-draft.md --ignore-quoted
-pilcrow critique /tmp/craft-draft.md
+immaculate lint /tmp/craft-draft.md --ignore-quoted
+immaculate critique /tmp/craft-draft.md
 ```
 
 Evaluate against both rule sets. Apply the `polish` command's triage rubric: ship-blockers, worth-fixing, taste-calls.
@@ -144,7 +144,7 @@ Method-agnostic. Apply the proposed rewrites for ship-blockers and worth-fixing 
 Then re-run:
 
 ```
-pilcrow lint /tmp/craft-draft-v2.md --ignore-quoted
+immaculate lint /tmp/craft-draft-v2.md --ignore-quoted
 ```
 
 If new findings emerged from the rewrites, run one more pass. Cap at two polish passes total. After two, any remaining findings are taste calls or genuine prose limitations; don't grind.

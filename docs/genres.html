@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Genres · Pilcrow ¶</title>
-  <meta name="description" content="The pilcrow genre taxonomy. 40 leaves across 12 families plus one stub. Each leaf adds its own Demands, Forbids, Tolerates, AI tells, and LLM lint targets that enrich the base catalog when that genre is active.">
+  <meta name="description" content="The immaculate genre taxonomy. 40 leaves across 12 families plus one stub. Each leaf adds its own Demands, Forbids, Tolerates, AI tells, and LLM lint targets that enrich the base catalog when that genre is active.">
   <script>
     (function(){try{var s=localStorage.getItem('theme');var p=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';var t=(s==='light'||s==='dark')?s:p;document.documentElement.dataset.theme=t;}catch(e){}document.addEventListener('click',function(e){var b=e.target.closest('.theme-toggle');if(!b)return;var c=document.documentElement.dataset.theme;var n=c==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('theme',n);}catch(e){}});})();
   </script>
@@ -110,13 +110,13 @@
       <section class="chapter cat-section" id="how-it-works">
         <p class="cat-eyebrow">How this page works</p>
         <h2 class="cat-section-title">One leaf per genre. Each leaf is small on purpose.</h2>
-        <p class="cat-blurb">A leaf only carries what is <em>specific to that genre</em>. Universal rules (cadence theory, AI fossils, reader personas) live in the <a href="rules.html">catalog</a> and apply everywhere. Parent rules (e.g., everything <code>marketing/</code> shares) live in <a href="https://github.com/SamGalanakis/pilcrow/blob/main/skill/reference/_genres.md"><code>skill/reference/_genres.md</code></a>. At critique time, <code>pilcrow critique --genre &lt;slug&gt;</code> merges the base 21 LLM rules with the active leaf&rsquo;s additions, walking the parent chain.</p>
+        <p class="cat-blurb">A leaf only carries what is <em>specific to that genre</em>. Universal rules (cadence theory, AI fossils, reader personas) live in the <a href="rules.html">catalog</a> and apply everywhere. Parent rules (e.g., everything <code>marketing/</code> shares) live in <a href="https://github.com/SamGalanakis/pilcrow/blob/main/skill/reference/_genres.md"><code>skill/reference/_genres.md</code></a>. At critique time, <code>immaculate critique --genre &lt;slug&gt;</code> merges the base 21 LLM rules with the active leaf&rsquo;s additions, walking the parent chain.</p>
       </section>
 
       <section class="chapter cat-section genre-family" id="fam-narrative">
         <p class="cat-eyebrow">narrative/</p>
         <h2 class="cat-section-title">3 leaves</h2>
-        <p class="cat-blurb">Narrator-driven prose. Many pilcrow rules fire on intentional craft here; tread carefully.</p>
+        <p class="cat-blurb">Narrator-driven prose. Many immaculate rules fire on intentional craft here; tread carefully.</p>
         
       <article class="genre-leaf" id="g-fiction" data-slug="fiction" data-parent="narrative">
         <header class="genre-leaf-head">
@@ -552,8 +552,8 @@
             </header>
             <p>The tutorial pauses to teach why a concept works (&gt;2 sentences of conceptual prose between actions). Tutorials are learning-by-doing; the <em>why</em> belongs in the explanation page linked at the end.</p>
             <dl class="genre-rule-ex">
-              <dt class="ex-good">Good</dt><dd><code>Run `pilcrow audit README.md`. You should see findings listed by file.</code></dd>
-              <dt class="ex-bad">Bad</dt><dd><code>Run `pilcrow audit README.md`. Audit works by combining deterministic regex rules with LLM-judged checks; this hybrid approach allows pilcrow to catch patterns that pure pattern matching would miss, while staying fast on the common case.</code></dd>
+              <dt class="ex-good">Good</dt><dd><code>Run `immaculate audit README.md`. You should see findings listed by file.</code></dd>
+              <dt class="ex-bad">Bad</dt><dd><code>Run `immaculate audit README.md`. Audit works by combining deterministic regex rules with LLM-judged checks; this hybrid approach allows immaculate to catch patterns that pure pattern matching would miss, while staying fast on the common case.</code></dd>
             </dl>
           </article>
         </div>
@@ -765,7 +765,7 @@
         
         <div class="genre-sec">
           <h5>Demands</h5>
-          <ul class="genre-bullets"><li>opening sentence answers &quot;what is this&quot; in plain noun-phrase form: <code>pilcrow is a prose linter for AI-tell detection.</code> Project name first, category second</li><li>install or try-it command visible without scrolling: <code>npm install pilcrow</code> or a hosted demo link; if neither is possible, say why in one line</li><li>one concrete example of input → output, not a feature list (Make a README)</li><li>license and badge row at the top (license, build status, version), terse, no decorative emoji</li></ul>
+          <ul class="genre-bullets"><li>opening sentence answers &quot;what is this&quot; in plain noun-phrase form: <code>immaculate is a prose linter for AI-tell detection.</code> Project name first, category second</li><li>install or try-it command visible without scrolling: <code>npm install immaculate</code> or a hosted demo link; if neither is possible, say why in one line</li><li>one concrete example of input → output, not a feature list (Make a README)</li><li>license and badge row at the top (license, build status, version), terse, no decorative emoji</li></ul>
         </div>
         
         <div class="genre-sec">
@@ -794,8 +794,8 @@
             </header>
             <p>The opening sentence doesn't say what the project <em>is</em> in concrete terms. The reader should be able to extract <code>&lt;project&gt; is a &lt;category&gt; for &lt;audience&gt;</code> from sentence 1. Adjectives like &quot;powerful&quot;, &quot;modern&quot;, &quot;next-generation&quot; without a noun-phrase identity fail this rule.</p>
             <dl class="genre-rule-ex">
-              <dt class="ex-good">Good</dt><dd><code>pilcrow is a prose linter that catches AI tells and style-guide violations in markdown.</code></dd>
-              <dt class="ex-bad">Bad</dt><dd><code>pilcrow is a powerful, modern toolkit for elevating your writing workflow.</code></dd>
+              <dt class="ex-good">Good</dt><dd><code>immaculate is a prose linter that catches AI tells and style-guide violations in markdown.</code></dd>
+              <dt class="ex-bad">Bad</dt><dd><code>immaculate is a powerful, modern toolkit for elevating your writing workflow.</code></dd>
             </dl>
           </article>
           <article class="genre-rule">
@@ -806,8 +806,8 @@
             </header>
             <p>The install command, try-it link, or first runnable example is not visible in the first scroll (roughly the first 30 lines of rendered markdown, excluding the badge row). Readers bounce before scrolling; the quickstart is the conversion moment.</p>
             <dl class="genre-rule-ex">
-              <dt class="ex-good">Good</dt><dd><code>Badges → one-sentence pitch → `npm install pilcrow` → minimal example, all in the first scroll.</code></dd>
-              <dt class="ex-bad">Bad</dt><dd><code>Badges → philosophy paragraph → feature list with 14 emoji bullets → &quot;Why pilcrow&quot; section → finally, in section 6, the install command.</code></dd>
+              <dt class="ex-good">Good</dt><dd><code>Badges → one-sentence pitch → `npm install immaculate` → minimal example, all in the first scroll.</code></dd>
+              <dt class="ex-bad">Bad</dt><dd><code>Badges → philosophy paragraph → feature list with 14 emoji bullets → &quot;Why immaculate&quot; section → finally, in section 6, the install command.</code></dd>
             </dl>
           </article>
         </div>
@@ -868,7 +868,7 @@
             </header>
             <p>The opening section is the same pitch as the GitHub README: same tagline, same hero copy, same feature bullets. The reader is already on the docs site; reusing the conversion pitch wastes the most valuable slot.</p>
             <dl class="genre-rule-ex">
-              <dt class="ex-good">Good</dt><dd><code>pilcrow is a prose linter. The CLI handles deterministic checks; this skill handles judgment calls. Below: tutorial, how-to, reference.</code></dd>
+              <dt class="ex-good">Good</dt><dd><code>immaculate is a prose linter. The CLI handles deterministic checks; this skill handles judgment calls. Below: tutorial, how-to, reference.</code></dd>
               <dt class="ex-bad">Bad</dt><dd><code>Front page hero identical to the README hero, followed by the same bullet list of features.</code></dd>
             </dl>
           </article>
@@ -1061,7 +1061,7 @@
             <p>The question has no evidence of being <em>frequently asked</em>: no ticket signal, no thread, no search query. It reads like a writer guessing what users <em>might</em> ask, often in marketing register. Real FAQs cite the source of the question (or are obviously built from one); fabricated ones don't.</p>
             <dl class="genre-rule-ex">
               <dt class="ex-good">Good</dt><dd><code>Why is my export missing rows? (most common ticket category, Q1 2026)</code></dd>
-              <dt class="ex-bad">Bad</dt><dd><code>What makes pilcrow different from other linters?</code></dd>
+              <dt class="ex-bad">Bad</dt><dd><code>What makes immaculate different from other linters?</code></dd>
             </dl>
           </article>
         </div>
@@ -1376,7 +1376,7 @@
             </header>
             <p>A release section stacks five or more bullets in identical parallel shape (<code>Added X.</code> / <code>Added Y.</code> / <code>Added Z.</code>) where most items are minor and the rhythm is doing the work of importance. The shape inflates a small release; collapse small items into a single line or move them under a subhead.</p>
             <dl class="genre-rule-ex">
-              <dt class="ex-good">Good</dt><dd><code>Added: webhook retry on 5xx (configurable via `retry.max`). Other small additions: `--quiet` flag on `init`, ESM export for `pilcrow/rules`, prettier error on missing `VOICE.md`.</code></dd>
+              <dt class="ex-good">Good</dt><dd><code>Added: webhook retry on 5xx (configurable via `retry.max`). Other small additions: `--quiet` flag on `init`, ESM export for `immaculate/rules`, prettier error on missing `VOICE.md`.</code></dd>
               <dt class="ex-bad">Bad</dt><dd><code>Added a new feature. Added another new feature. Added a helpful new flag. Added improved error messaging. Added more polish to the CLI.</code></dd>
             </dl>
           </article>
@@ -2589,7 +2589,7 @@
           <h4><span class="genre-parent">stub</span><code class="genre-slug">academic</code></h4>
           
         </header>
-        <p class="genre-def">Stub. Academic prose has its own conventions (abstract / method / results / discussion shape, dense citation, third-person register) that pilcrow's lens only partially addresses. This file exists so path inference resolves cleanly; full coverage is out of scope for now.</p>
+        <p class="genre-def">Stub. Academic prose has its own conventions (abstract / method / results / discussion shape, dense citation, third-person register) that immaculate's lens only partially addresses. This file exists so path inference resolves cleanly; full coverage is out of scope for now.</p>
         
         
         

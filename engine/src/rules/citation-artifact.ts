@@ -9,6 +9,8 @@ const PATTERNS: RegExp[] = [
   /\bgrok_card\b/gi,
   /\[\+\d+\](?!\()/g,
   /:contentReference\[oaicite/gi,
+  /\butm_source=(?:chatgpt\.com|openai|copilot\.com)\b/gi,
+  /\breferrer=grok\.com\b/gi,
 ];
 
 export const rule: Rule = {
@@ -16,7 +18,7 @@ export const rule: Rule = {
   name: "Citation artifact",
   severity: "error",
   description:
-    "Raw citation / tool-call tokens left over from LLM output (turn0search0, oaicite, contentReference, …). Always delete.",
+    "Raw citation / tool-call tokens left over from LLM output (turn0search0, oaicite, contentReference, utm_source=chatgpt.com, …). Always delete.",
   check(ctx) {
     const out = [];
     for (const pat of PATTERNS) {

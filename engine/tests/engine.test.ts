@@ -101,8 +101,8 @@ describe("fuzzy matching", () => {
 });
 
 describe("LLM-rule catalog", () => {
-  it("has 21 rules", () => {
-    expect(llmRules.length).toBe(21);
+  it("has 25 rules", () => {
+    expect(llmRules.length).toBe(25);
   });
 
   it("includes unsupported-claim", () => {
@@ -111,6 +111,17 @@ describe("LLM-rule catalog", () => {
 
   it("includes feature-tally", () => {
     expect(llmRules.some((r) => r.id === "feature-tally")).toBe(true);
+  });
+
+  it("includes the substance-class rules", () => {
+    for (const id of [
+      "significance-puffing",
+      "artificial-cheerfulness",
+      "over-attribution",
+      "challenges-and-future-prospects",
+    ]) {
+      expect(llmRules.some((r) => r.id === id), `missing ${id}`).toBe(true);
+    }
   });
 
   it("buildCritiquePrompt embeds the rules and the prose", () => {

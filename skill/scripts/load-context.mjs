@@ -1,5 +1,5 @@
 /**
- * Shared context loader for every pilcrow editor or project command that needs
+ * Shared context loader for every immaculate editor or project command that needs
  * to know "what voice are we writing in".
  *
  * Input: project root (process.cwd()).
@@ -17,7 +17,7 @@
  * Lookup directory resolution (first match wins):
  *   1. process.env.PILCROW_CONTEXT_DIR (absolute or relative to cwd)
  *   2. cwd, if VOICE.md is at the root
- *   3. Auto-fallback subdirectories: .pilcrow/, docs/
+ *   3. Auto-fallback subdirectories: .immaculate/, docs/
  *   4. cwd as a default "no context found" location
  */
 
@@ -25,7 +25,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const VOICE_NAMES = ['VOICE.md', 'Voice.md', 'voice.md'];
-const FALLBACK_DIRS = ['.pilcrow', 'docs'];
+const FALLBACK_DIRS = ['.immaculate', 'docs'];
 
 export function resolveContextDir(cwd = process.cwd()) {
   const envDir = process.env.PILCROW_CONTEXT_DIR;

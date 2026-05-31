@@ -242,6 +242,50 @@ export const llmRules: LlmRule[] = [
     negativeExample:
       "49 deterministic rules plus 21 LLM-judged ones, plus nine interpretive lenses anchored in classical style guides, plus four project-level commands for voice capture and drafting.",
   },
+  {
+    id: "significance-puffing",
+    name: "Significance puffing",
+    severity: "warning",
+    description:
+      "Padding the subject's importance, legacy, or connection to broader trends instead of stating facts: 'stands as a testament', 'plays a pivotal role', 'marks a turning point', 'reflects a broader shift', manufactured ties to a wider movement. Regression to the mean: a specific fact ('inventor of the first train-coupling device') is replaced by generic grandeur ('a revolutionary titan of industry'). Distinct from stakes-inflation, which inflates the consequences of an action; this inflates the standing of the subject.",
+    positiveExample:
+      "Idescat was created in 1989 to run Catalonia's regional statistics.",
+    negativeExample:
+      "The founding of Idescat marked a pivotal moment, reflecting a broader movement toward regional autonomy and standing as a testament to Catalonia's enduring identity.",
+  },
+  {
+    id: "artificial-cheerfulness",
+    name: "Artificial cheerfulness",
+    severity: "warning",
+    description:
+      "Uniformly upbeat, sanitized tone: every development is positive, every subject 'vibrant' or 'thriving', friction and failure smoothed away. A measured symptom of sycophantic, over-optimistic models (AI-assisted writing scores markedly higher on positive sentiment than human writing). Distinct from sycophantic-tone, which flatters the reader or the prompt; this is relentless positivity about the subject matter.",
+    positiveExample:
+      "Adoption stalled for two years; the rewrite fixed the latency but the migration cost us a quarter.",
+    negativeExample:
+      "This vibrant, thriving ecosystem continues to flourish, offering exciting opportunities and a bright future for everyone involved.",
+  },
+  {
+    id: "over-attribution",
+    name: "Over-attribution and canned notability",
+    severity: "warning",
+    description:
+      "Claims pinned to vague or inflated authority, or notability asserted by listing coverage: 'experts argue', 'studies show', 'observers note', 'widely regarded', 'profiled in major outlets', 'maintains an active social media presence'. The authority is named in the abstract or padded to seem larger than the cited sources support. Distinct from weasel-hedges (vague quantifiers); this fabricates or inflates a source of authority.",
+    positiveExample:
+      "A 2025 Stanford/CMU study found models affirmed users 49% more often than humans did (Cheng et al.).",
+    negativeExample:
+      "Experts widely argue that this represents a paradigm shift, and the company maintains an active social media presence across major platforms.",
+  },
+  {
+    id: "challenges-and-future-prospects",
+    name: "Challenges-and-future-prospects template",
+    severity: "warning",
+    description:
+      "The outline-shaped hollow conclusion: a section or closing that runs 'Despite its challenges, X continues to …' or a bolted-on 'Future Outlook' / 'Challenges and Legacy' that speculates vaguely instead of concluding. The rigid formula is the tell, not the mention of challenges. Common in AI-expanded articles and posts.",
+    positiveExample:
+      "The migration is done. What's left is the data backfill, which the platform team owns next quarter.",
+    negativeExample:
+      "Despite these challenges, the project continues to evolve, and with ongoing initiatives and emerging technologies, its future prospects remain bright.",
+  },
 ];
 
 export function resolveGenreRules(genre: string): LlmRule[] {

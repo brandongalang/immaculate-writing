@@ -26,14 +26,14 @@ Search candidate directories in order:
 3. `docs/` (skipping autogen / api-reference content)
 4. `README.md` and root-level `*.md` files
 
-Filter to substantive prose: skip code blocks, tables of contents, headings-only files, machine-generated content. Corpus must total **at least 2,000 words**. If less, exit: "Not enough prose to scan. Run `/pilcrow teach` instead."
+Filter to substantive prose: skip code blocks, tables of contents, headings-only files, machine-generated content. Corpus must total **at least 2,000 words**. If less, exit: "Not enough prose to scan. Run `/immaculate teach` instead."
 
 If the corpus exceeds 20,000 words, sample 5–8 representative files spanning the date range. Bias toward recent.
 
 ### Step 2: run the engine
 
 ```
-pilcrow lint <corpus-files> --ignore-quoted
+immaculate lint <corpus-files> --ignore-quoted
 ```
 
 Capture every finding, every file. The next steps interpret the aggregate.
@@ -121,7 +121,7 @@ Zero-occurrence patterns the corpus avoids. The writer confirms via `teach`.
 
 ## Open questions
 
-These are the fields stats cannot answer. Run `/pilcrow teach` to lock them — or answer them in conversation and I'll update the file.
+These are the fields stats cannot answer. Run `/immaculate teach` to lock them — or answer them in conversation and I'll update the file.
 
 1. **Audience.** Stats show <observation>. Best-guess: <persona>. Right?
 2. **Stance.** Stats show <observation>. Best-guess: <claim | explain | persuade | narrate>. Right?
@@ -134,7 +134,7 @@ The **Open questions** section is the headline output, not a footnote. The write
 ### Step 8: show and confirm
 
 Show the file. Ask:
-> "Here's what the corpus shows. The Open questions are what I can't see from stats. Run `/pilcrow teach` to answer them, or answer them in chat now and I'll update the file."
+> "Here's what the corpus shows. The Open questions are what I can't see from stats. Run `/immaculate teach` to answer them, or answer them in chat now and I'll update the file."
 
 ## Output
 
@@ -156,9 +156,9 @@ Open for the writer (resolve via teach):
   <N> signature-vs-tic calls
 
 Next:
-  - Run `/pilcrow teach` to refine, or
+  - Run `/immaculate teach` to refine, or
   - Answer the open questions in chat (I'll update VOICE.md), or
-  - Try `/pilcrow polish <recent draft>` — editor commands use the draft profile.
+  - Try `/immaculate polish <recent draft>` — editor commands use the draft profile.
 ```
 
 ## Anti-patterns
@@ -167,7 +167,7 @@ Next:
 - **Burying the Open questions.** They are the headline. A writer who reads only the first half of VOICE.md should still see what `document` couldn't answer.
 - **Asserting intent.** "The writer is persuading skeptical engineers" is a claim about intent. Mark as best-guess and put it in Open questions, not Register.
 - **Citing every claim with a noisy file:line list.** One or two locations per signature; more is bureaucracy.
-- **Skipping the engine pass.** The stats are the point. A document call that doesn't run `pilcrow lint` is just freeform impression; that belongs in `teach`.
+- **Skipping the engine pass.** The stats are the point. A document call that doesn't run `immaculate lint` is just freeform impression; that belongs in `teach`.
 - **Over-claiming signatures.** A move that appears in 30% of paragraphs isn't a signature; it's an average tic. Flag at 60%+ consistency.
 - **Pre-classifying AI-tell-overlap moves as Taboos.** They go in Signatures with the overlap noted. The writer decides via `teach`.
 - **Treating Signatures as final.** They're proposed. `teach` is where they get confirmed.

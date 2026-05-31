@@ -43,7 +43,7 @@ The front door to a docs site. Distinct from the GitHub README: the reader has *
 - **name:** README duplication
 - **severity:** info
 - **description:** The opening section is the same pitch as the GitHub README: same tagline, same hero copy, same feature bullets. The reader is already on the docs site; reusing the conversion pitch wastes the most valuable slot.
-- **positive:** "pilcrow is a prose linter. The CLI handles deterministic checks; this skill handles judgment calls. Below: tutorial, how-to, reference."
+- **positive:** "immaculate is a prose linter. The CLI handles deterministic checks; this skill handles judgment calls. Below: tutorial, how-to, reference."
 - **negative:** Front page hero identical to the README hero, followed by the same bullet list of features.
 
 ## References

@@ -42,8 +42,8 @@ Teaches a beginner by doing. The reader arrives with hands on the keyboard; they
 - **name:** Explanation drift
 - **severity:** warning
 - **description:** The tutorial pauses to teach why a concept works (>2 sentences of conceptual prose between actions). Tutorials are learning-by-doing; the *why* belongs in the explanation page linked at the end.
-- **positive:** "Run `pilcrow audit README.md`. You should see findings listed by file."
-- **negative:** "Run `pilcrow audit README.md`. Audit works by combining deterministic regex rules with LLM-judged checks; this hybrid approach allows pilcrow to catch patterns that pure pattern matching would miss, while staying fast on the common case."
+- **positive:** "Run `immaculate audit README.md`. You should see findings listed by file."
+- **negative:** "Run `immaculate audit README.md`. Audit works by combining deterministic regex rules with LLM-judged checks; this hybrid approach allows immaculate to catch patterns that pure pattern matching would miss, while staying fast on the common case."
 
 ## References
 - [Procida, *Diátaxis: Tutorials*](https://diataxis.fr/tutorials/) · [Django, *Writing your first Django app, Part 1*](https://docs.djangoproject.com/en/stable/intro/tutorial01/) · [Svelte team, *Svelte interactive tutorial*](https://svelte.dev/tutorial)

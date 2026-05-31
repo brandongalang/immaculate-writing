@@ -36,9 +36,9 @@ Run in this order, exit early on the first failure:
    ```bash
    node {{scripts_path}}/resolve-speech.mjs
    ```
-   Parse the JSON. Save `scriptPath` (path to `text_to_speech.py`). If `source: "fetched"`, mention that pilcrow pulled it into `/tmp/pilcrow/skills/speech/`.
+   Parse the JSON. Save `scriptPath` (path to `text_to_speech.py`). If `source: "fetched"`, mention that immaculate pulled it into `/tmp/immaculate/skills/speech/`.
 4. **Python.** `command -v python3`; required by the speech CLI.
-5. **GC sweep.** Delete any `.mp3` in `/tmp/pilcrow/aloud/` older than 14 days (mtime).
+5. **GC sweep.** Delete any `.mp3` in `/tmp/immaculate/aloud/` older than 14 days (mtime).
 
 ### Step 2 — load voice profile
 
@@ -70,16 +70,16 @@ If a paragraph exceeds 4096 characters (OpenAI TTS limit), split at sentence bou
 For each paragraph the session plays:
 
 1. **Hash.** Compute `sha256` of `<text>|<voice>|<model>|<speed>`. The model identifier is the speech skill's default (`gpt-4o-mini-tts-2025-12-15` at the pinned SHA) unless the writer overrode it.
-2. **Cache check.** If `/tmp/pilcrow/aloud/<hash>.mp3` exists, use it. (Cache hit; no API call.)
+2. **Cache check.** If `/tmp/immaculate/aloud/<hash>.mp3` exists, use it. (Cache hit; no API call.)
 3. **Generate on miss.** Otherwise:
    ```bash
    python3 {scriptPath} speak \
      --input "$paragraph_text" \
      --voice "$voice" \
      --speed "$speed" \
-     --out "/tmp/pilcrow/aloud/$hash.mp3"
+     --out "/tmp/immaculate/aloud/$hash.mp3"
    ```
-4. **Play.** Invoke `$PLAYER /tmp/pilcrow/aloud/<hash>.mp3`. Block until playback finishes. (Each player blocks by default; do not background.)
+4. **Play.** Invoke `$PLAYER /tmp/immaculate/aloud/<hash>.mp3`. Block until playback finishes. (Each player blocks by default; do not background.)
 5. **Gate.** Wait for the writer's response. Do not pre-fetch the next paragraph's audio; that burns API quota on prose the writer might never reach.
 
 ### Step 6 — mode-specific prompts
@@ -94,7 +94,7 @@ Capture the writer's verbatim feedback against `pXXX`. Then play the next paragr
 
 For each flagged paragraph, replay it (from cache, free) and ask the writer what they heard.
 
-**targeted.** Before playback starts, run `pilcrow critique` or check `pace`'s recent output for paragraphs with `sentence-length-monotony`, `parallel-triplet-density`, `paragraph-monotony`, or `repeated-words-window` hits. Play only those. Same prompt as `walkthrough` between each.
+**targeted.** Before playback starts, run `immaculate critique` or check `pace`'s recent output for paragraphs with `sentence-length-monotony`, `parallel-triplet-density`, `paragraph-monotony`, or `repeated-words-window` hits. Play only those. Same prompt as `walkthrough` between each.
 
 **compare.** Take two inputs (original and rewrite, or `--passage-a` / `--passage-b`). Play A, pause, play B, pause:
 > "Which one carried better? What changed when you heard the difference?"
@@ -125,7 +125,7 @@ Proposed rewrite: <one option>
 ...
 
 ## Audio cache
-Stored in /tmp/pilcrow/aloud/. 14-day mtime GC ran at session start, removed <K> stale files.
+Stored in /tmp/immaculate/aloud/. 14-day mtime GC ran at session start, removed <K> stale files.
 ```
 
 ## Voice defaults
@@ -147,7 +147,7 @@ default-aloud-mode: walkthrough
 ## Cache layout
 
 ```
-/tmp/pilcrow/aloud/
+/tmp/immaculate/aloud/
   <sha256(text|voice|model|speed)>.mp3
   <sha256(...)>.mp3
   ...

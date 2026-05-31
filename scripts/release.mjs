@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Tags and publishes a GitHub release for pilcrow.
+// Tags and publishes a GitHub release for immaculate.
 //
 // Usage:
 //   node scripts/release.mjs            # release the current package.json version

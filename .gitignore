@@ -13,7 +13,7 @@ docs/rules.html
 .DS_Store
 
 # project-local skill installs (not source). Every harness provider dir
-# pilcrow can target — keep this in sync with PROVIDER_DIRS in cli/src/skills.ts.
+# immaculate can target — keep this in sync with PROVIDER_DIRS in cli/src/skills.ts.
 .agents/
 .claude/
 .cursor/

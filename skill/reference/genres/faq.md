@@ -44,7 +44,7 @@ A page grouped by questions the reader is actually asking. The reader arrived co
 - **severity:** warning
 - **description:** The question has no evidence of being *frequently asked*: no ticket signal, no thread, no search query. It reads like a writer guessing what users *might* ask, often in marketing register. Real FAQs cite the source of the question (or are obviously built from one); fabricated ones don't.
 - **positive:** "Why is my export missing rows? (most common ticket category, Q1 2026)"
-- **negative:** "What makes pilcrow different from other linters?"
+- **negative:** "What makes immaculate different from other linters?"
 
 ## References
 - [GOV.UK, *Writing for GOV.UK: do not use FAQs*](https://www.gov.uk/guidance/content-design/writing-for-gov-uk) · [Working Backwards, *PR/FAQ template*](https://workingbackwards.com/resources/working-backwards-pr-faq/) · [Procida, *Diátaxis*](https://diataxis.fr/) (for the question of when an FAQ is masking a missing tutorial / how-to / reference page)

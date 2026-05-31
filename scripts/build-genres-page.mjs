@@ -14,7 +14,7 @@ const OUT = join(ROOT, "docs/genres.html");
 // Each family lists its leaves explicitly so we surface order errors loudly.
 const FAMILIES = [
   { slug: "narrative",      title: "narrative/",       leaves: ["fiction", "memoir", "script"],
-    blurb: "Narrator-driven prose. Many pilcrow rules fire on intentional craft here; tread carefully." },
+    blurb: "Narrator-driven prose. Many immaculate rules fire on intentional craft here; tread carefully." },
   { slug: "argumentative",  title: "argumentative/",   leaves: ["essay", "op-ed", "review"],
     blurb: "Prose with a thesis the writer believes. Ledes carry the piece; the argument is load-bearing." },
   { slug: "documentation",  title: "documentation/",   leaves: ["tutorial", "how-to", "reference-docs", "explanation"],
@@ -268,7 +268,7 @@ const html = `<!doctype html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Genres · Pilcrow ¶</title>
-  <meta name="description" content="The pilcrow genre taxonomy. ${totalLeaves} leaves across ${FAMILIES.length - 1} families plus one stub. Each leaf adds its own Demands, Forbids, Tolerates, AI tells, and LLM lint targets that enrich the base catalog when that genre is active.">
+  <meta name="description" content="The immaculate genre taxonomy. ${totalLeaves} leaves across ${FAMILIES.length - 1} families plus one stub. Each leaf adds its own Demands, Forbids, Tolerates, AI tells, and LLM lint targets that enrich the base catalog when that genre is active.">
   <script>
     (function(){try{var s=localStorage.getItem('theme');var p=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';var t=(s==='light'||s==='dark')?s:p;document.documentElement.dataset.theme=t;}catch(e){}document.addEventListener('click',function(e){var b=e.target.closest('.theme-toggle');if(!b)return;var c=document.documentElement.dataset.theme;var n=c==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('theme',n);}catch(e){}});})();
   </script>
@@ -322,7 +322,7 @@ const html = `<!doctype html>
       <section class="chapter cat-section" id="how-it-works">
         <p class="cat-eyebrow">How this page works</p>
         <h2 class="cat-section-title">One leaf per genre. Each leaf is small on purpose.</h2>
-        <p class="cat-blurb">A leaf only carries what is <em>specific to that genre</em>. Universal rules (cadence theory, AI fossils, reader personas) live in the <a href="rules.html">catalog</a> and apply everywhere. Parent rules (e.g., everything <code>marketing/</code> shares) live in <a href="https://github.com/SamGalanakis/pilcrow/blob/main/skill/reference/_genres.md"><code>skill/reference/_genres.md</code></a>. At critique time, <code>pilcrow critique --genre &lt;slug&gt;</code> merges the base 21 LLM rules with the active leaf&rsquo;s additions, walking the parent chain.</p>
+        <p class="cat-blurb">A leaf only carries what is <em>specific to that genre</em>. Universal rules (cadence theory, AI fossils, reader personas) live in the <a href="rules.html">catalog</a> and apply everywhere. Parent rules (e.g., everything <code>marketing/</code> shares) live in <a href="https://github.com/SamGalanakis/pilcrow/blob/main/skill/reference/_genres.md"><code>skill/reference/_genres.md</code></a>. At critique time, <code>immaculate critique --genre &lt;slug&gt;</code> merges the base 21 LLM rules with the active leaf&rsquo;s additions, walking the parent chain.</p>
       </section>
 ${familyHtml}
     </article>

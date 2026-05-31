@@ -65,7 +65,7 @@ P4: 67 words ███████████████████
 
 ## Aural diagnostic
 
-Word count is a proxy. The real measure is sound. Run these deterministic checks on the prose body (after `pilcrow lint` strips code blocks):
+Word count is a proxy. The real measure is sound. Run these deterministic checks on the prose body (after `immaculate lint` strips code blocks):
 
 - **Tongue-twisters.** 3+ consecutive words starting with the same consonant: `big bold brand`, `serious software solutions`. Flag.
 - **Word-boundary stumbles.** Repeated short function words within 3 words of each other: `the the`, `to to`, `is is`, `in in`. These are typos in 80% of cases; flag for the writer.

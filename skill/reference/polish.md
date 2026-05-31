@@ -21,8 +21,8 @@ Universal laws, the proposal ritual, and the editor slop test (in the parent `SK
 
 ## Procedure
 
-1. Run `pilcrow lint <target> --ignore-quoted` and capture JSON.
-2. Run `pilcrow critique <target>` and ask the conversation model to evaluate against the LLM rules. Capture the findings.
+1. Run `immaculate lint <target> --ignore-quoted` and capture JSON.
+2. Run `immaculate critique <target>` and ask the conversation model to evaluate against the LLM rules. Capture the findings.
 3. Merge both finding sets, sort by `range.start`, dedupe overlapping ranges.
 4. Triage each finding into one of three buckets (below).
 5. Score the piece on the nine-dimension rubric (below). One total score, one verdict.
@@ -118,7 +118,7 @@ Surface as one-liners. Do not propose rewrites. The writer decides.
 | Argument       | 3 |
 | Polish         | 3 |
 
-**Lowest scores:** lede (2), concision (2). Run `/pilcrow lead` and `/pilcrow tighten` next.
+**Lowest scores:** lede (2), concision (2). Run `/immaculate lead` and `/immaculate tighten` next.
 
 ## Ship-blockers (P0, N)
 1. line:col `<rule-id>` — <one-line message>
